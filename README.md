@@ -1,4 +1,4 @@
-# Termofy v2.0.8
+# Termofy v2.0.9
 
 Extensão Chrome que avisa quando um atendimento entra ou sai de **Meus atendimentos** no [Opa! Suite](https://suporte.ixcsoft.com.br/).
 
@@ -45,6 +45,7 @@ O popup reúne o estado da fila, os cinco atendimentos recentes e atalhos para N
 - **Visual:** destaque roxo, tipo de preenchimento.
 - **Som:** escolha do áudio, arquivo personalizado e volume.
 - **Termostato:** humor do cliente e pendência externa automática na interface nova. Os dois recursos começam ligados e podem ser desativados separadamente. Desativar Termofy também pausa o Termostato. O humor analisa as cinco últimas mensagens carregadas da conversa aberta; os outros cartões mostram o último resultado salvo. A pendência segue as regras originais de tempo (5 minutos a 8 horas), etiquetas e estado manual. Sem “Nesta fila”, utiliza a abertura como referência.
+- **IXC:** os links de URL e IP externo do cliente abrem diretamente o endereço `/adm.php` nas duas interfaces do Opa. O **IXC Dev Tools** pode ser ligado ou desligado no popup; começa desligado. Recarregue páginas `adm.php` já abertas após mudar a opção. Ao usar a integração, desative a extensão Box Tools Network separada para evitar ações duplicadas.
 - **Manutenção:** campo de uso interno.
 
 ## Permissões e limites
@@ -69,4 +70,4 @@ Consulte a [Política de Privacidade](PRIVACY.md).
 
 Os textos, a declaração de dados e as imagens para publicação estão em [store/CHROME_WEB_STORE.md](store/CHROME_WEB_STORE.md).
 
-O agrupamento e o acompanhamento de mensagens usam o Opa!Alert de JanineMilena como referência. [Licença MIT](LICENSE).
+O agrupamento e o acompanhamento de mensagens usam o Opa!Alert de JanineMilena como referência. Os módulos de Opa Externo e IXC Dev Tools foram adaptados de [Box Tools Network](integrations/box-tools/ATTRIBUTION.md). [Licença MIT do Termofy](LICENSE).

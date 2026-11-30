@@ -1,5 +1,5 @@
-importScripts('content/tag-settings.js');
-const EXTENSION_VERSION = '2.0.8';
+importScripts('content/tag-settings.js', 'integrations/box-tools/ixc-devtools-background.js');
+const EXTENSION_VERSION = '2.0.9';
 const SUPPORT_ORIGINS = ['https://suporte.ixcsoft.com.br', 'https://opasuiteapi.ixcsoft.com.br'];
 const SUPPORT_URL_PATTERNS = SUPPORT_ORIGINS.map(origin => `${origin}/*`);
 function isSupportUrl(value) {
@@ -18,6 +18,7 @@ const DEFAULT_SETTINGS = Object.freeze({
   termostatoEnabled: true,
   termostatoHumorEnabled: true,
   termostatoPendingEnabled: true,
+  opaDevToolsEnabled: false,
   visualEnabled: true,
   otherTabsEnabled: true,
   systemNotificationsEnabled: true,

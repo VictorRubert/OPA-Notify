@@ -365,9 +365,16 @@ async function popup(browser) {
   await page.locator('#maintenanceOk').click();
   assert.equal(await page.evaluate(()=>commands.find(m=>m.type==='TEST_COMMAND').command),'test 1 2 3');
   assert.equal(await page.locator('#maintenanceCommand').inputValue(),'');
-  assert.equal(await page.locator('.section-nav a').count(),6);
+  assert.equal(await page.locator('.section-nav a').count(),7);
   assert.equal(await page.locator('.section-nav').evaluate(el=>el.scrollWidth <= el.clientWidth),true);
   assert.equal(await page.locator('#tab-maintenance').isVisible(),true);
+  await page.locator('#tab-ixc').click();
+  assert.equal(await page.locator('#ixcDevToolsEnabled').isChecked(),false);
+  await page.locator('label').filter({has:page.locator('#ixcDevToolsEnabled')}).click();
+  assert.equal(await page.locator('#ixcDevToolsEnabled').isChecked(),true);
+  await page.reload();
+  await page.locator('#tab-ixc').click();
+  assert.equal(await page.locator('#ixcDevToolsEnabled').isChecked(),true);
   const sectionVisible = selector => page.locator(selector).evaluate(el => {
     const bounds = el.getBoundingClientRect();
     const viewport = document.querySelector('main').getBoundingClientRect();

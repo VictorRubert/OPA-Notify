@@ -14,7 +14,14 @@ EXTRA_RUNTIME_FILES = {
     "LICENSE",
     "offscreen.html",
     "offscreen.js",
+    "integrations/box-tools/ixc-devtools-background.js",
+    "integrations/box-tools/ATTRIBUTION.md",
     "content/tag-settings.js",  # background importScripts and popup
+    "panel.html",
+    "panel.bundle.js",
+    "modules/externo/ixc-dev-tools/panel-gate.js",
+    "modules/externo/ixc-dev-tools/devtools.bundle.js",
+    "e99cb3e708e397f3d230.svg",
     "icons/termofy-mark.svg",     # popup header
     "popup/popup.css",
     "popup/popup.js",
@@ -33,6 +40,10 @@ def build(source_path: Path, output_path: Path) -> None:
         files = {"manifest.json", manifest["background"]["service_worker"],
                  manifest["action"]["default_popup"], *manifest["icons"].values(),
                  *EXTRA_RUNTIME_FILES}
+        if manifest.get("devtools_page"):
+            files.add(manifest["devtools_page"])
+        for entry in manifest.get("web_accessible_resources", []):
+            files.update(entry.get("resources", []))
         for entry in manifest["content_scripts"]:
             files.update(entry.get("js", []))
             files.update(entry.get("css", []))

@@ -68,8 +68,8 @@ button, select, input[type="range"] { cursor: pointer; }
 .section-nav {
   flex: 0 0 auto;
   display: flex;
-  gap: 2px;
-  padding: 7px 12px;
+  gap: 1px;
+  padding: 7px 8px;
   overflow-x: hidden;
   justify-content: space-between;
   background: var(--surface);
@@ -78,7 +78,7 @@ button, select, input[type="range"] { cursor: pointer; }
 .section-nav a {
   flex: 0 1 auto;
   min-width: 0;
-  padding: 7px 5px;
+  padding: 7px 3px;
   color: var(--muted);
   text-decoration: none;
   white-space: nowrap;

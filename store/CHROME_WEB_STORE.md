@@ -18,13 +18,15 @@ Organize os cartões por etiquetas, destaque atendimentos novos e veja há quant
 
 O Termostato integrado mostra um selo de humor calculado localmente a partir das últimas mensagens carregadas na conversa. Na interface nova, também pode marcar a pendência externa automaticamente conforme as regras configuradas. Humor e pendência podem ser desativados separadamente.
 
+Os links de URL e IP externo do cliente abrem diretamente o Opa Externo em `/adm.php`. O IXC Dev Tools pode ser ativado no popup para uso nas páginas `adm.php` e começa desligado.
+
 Funciona nas interfaces antiga e nova do Opa! Suite nos endereços `suporte.ixcsoft.com.br` e `opasuiteapi.ixcsoft.com.br`. Para acompanhar a fila, mantenha uma aba do Opa aberta em **Em andamento → Meus atendimentos**. Busca e filtros adicionais pausam a comparação da fila.
 
 O Termofy não exige conta própria e não envia o conteúdo dos atendimentos a servidores do desenvolvedor. Consulte a política de privacidade para saber quais dados são acessados e armazenados no Chrome.
 
 ## Único propósito
 
-**Acompanhar e priorizar os atendimentos do usuário no Opa! Suite.** Alertas, organização por etiquetas, indicadores de inatividade e humor, e pendência externa automática são recursos desse mesmo fluxo de atendimento.
+**Acompanhar e priorizar os atendimentos do usuário no Opa! Suite.** Alertas, organização por etiquetas, indicadores de inatividade e humor, pendência externa automática e acesso ao sistema externo do cliente fazem parte desse fluxo de atendimento.
 
 ## Imagens
 
@@ -33,12 +35,12 @@ O Termofy não exige conta própria e não envia o conteúdo dos atendimentos a 
 
 ## Pacote para upload
 
-Use **`Termofy-v2.0.8-ChromeWebStore.zip`**. Ele é gerado a partir do ZIP da versão 2.0.8, com `manifest.json` na raiz e sem `termostato/manifest.json`, testes ou documentação interna. Os scripts e estilos do Termostato continuam no pacote; a pasta original do repositório não é alterada.
+Use **`Termofy-v2.0.9-ChromeWebStore.zip`**. Ele é gerado a partir do ZIP da versão 2.0.9, com `manifest.json` na raiz e sem `termostato/manifest.json`, testes ou documentação interna. Os scripts e estilos do Termostato continuam no pacote; a pasta original do repositório não é alterada.
 
 Para recriar o pacote:
 
 ```sh
-python3 store/build-store-package.py /workspace/releases/Termofy-v2.0.8.zip /workspace/releases/Termofy-v2.0.8-ChromeWebStore.zip
+python3 store/build-store-package.py /workspace/releases/Termofy-v2.0.9.zip /workspace/releases/Termofy-v2.0.9-ChromeWebStore.zip
 ```
 
 Envie o arquivo ZIP diretamente. Não compacte a pasta que contém o ZIP.
@@ -77,6 +79,6 @@ As três declarações no rodapé do formulário podem ser marcadas: a extensão
 - `tabs`: encontra a aba do Opa, abre a conversa ao clicar no aviso e entrega cartões em outras abas quando ativados.
 - `scripting`: injeta os cartões opcionais em outras abas.
 - `offscreen`: reproduz o áudio configurado para avisos de atendimento.
-- Acesso `http://*/*` e `https://*/*`: permite mostrar cartões em outras abas quando o usuário ativa essa opção. A leitura da fila e das mensagens ocorre apenas nos dois domínios do Opa citados acima.
+- Acesso `http://*/*` e `https://*/*`: permite mostrar cartões em outras abas quando o usuário ativa essa opção e usar o IXC Dev Tools nas páginas externas `adm.php` quando ativado. A leitura da fila e das mensagens ocorre apenas nos dois domínios do Opa citados acima.
 
 O preenchimento e a publicação do cadastro na Chrome Web Store dependem do acesso à conta de desenvolvedor e da revisão da loja.

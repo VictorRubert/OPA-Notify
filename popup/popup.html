@@ -24,6 +24,7 @@
     <a href="#visual" id="tab-visual" role="tab" aria-controls="visual" aria-selected="false">Visual</a>
     <a href="#sound" id="tab-sound" role="tab" aria-controls="sound" aria-selected="false">Som</a>
     <a href="#termostato" id="tab-termostato" role="tab" aria-controls="termostato" aria-selected="false">Termostato</a>
+    <a href="#ixc" id="tab-ixc" role="tab" aria-controls="ixc" aria-selected="false" aria-label="Ferramentas IXC">IXC</a>
     <a href="#maintenance" id="tab-maintenance" role="tab" aria-controls="maintenance" aria-selected="false" aria-label="Manutenção" title="Manutenção">⋯</a>
   </nav>
 
@@ -244,6 +245,18 @@
       </div>
     </section>
 
+    <section class="tab-panel" id="ixc" role="tabpanel" aria-labelledby="tab-ixc" hidden>
+      <div class="card">
+        <h2>Ferramentas IXC</h2>
+        <p class="hint">No Opa, os links de URL e IP externo do cliente abrem diretamente a página <strong>adm.php</strong> do respectivo endereço.</p>
+        <label class="toggle-row">
+          <span><strong>Ativar IXC Dev Tools</strong><small>Adiciona as ferramentas de desenvolvimento às páginas adm.php.</small></span>
+          <input type="checkbox" id="ixcDevToolsEnabled"><span class="switch" aria-hidden="true"></span>
+        </label>
+        <p class="hint">Após mudar a opção, recarregue as páginas adm.php que já estiverem abertas.</p>
+      </div>
+    </section>
+
     <section class="tab-panel" id="maintenance" role="tabpanel" aria-labelledby="tab-maintenance" hidden>
       <div class="card">
       <h2>Manutenção</h2>
@@ -257,7 +270,7 @@
     <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
   </main>
 
-  <footer>Termofy 2.0.8</footer>
+  <footer>Termofy 2.0.9</footer>
   <script src="../content/tag-settings.js"></script>
   <script src="popup.js"></script>
 </body>

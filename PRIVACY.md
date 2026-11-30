@@ -1,6 +1,6 @@
 # Política de Privacidade do Termofy
 
-Última atualização em 23 de novembro de 2026.
+Última atualização em 30 de novembro de 2026.
 
 O Termofy é uma extensão para acompanhar a fila **Meus atendimentos** no Opa! Suite. Esta política descreve os dados acessados pela extensão, onde ficam armazenados e como são usados.
 
@@ -15,6 +15,7 @@ As categorias de dados acessadas são **informações de identificação pessoal
 
 - Quando ativado, o Termostato analisa localmente o texto e as transcrições já disponibilizadas pelo Opa nas últimas cinco mensagens do cliente carregadas na conversa aberta. Usa regras de palavras e contexto para estimar o humor, sem enviar mensagens a serviços de inteligência artificial. Os detalhes da análise podem aparecer ao passar o mouse no selo.
 - A pendência externa automática lê horários, etiquetas e mensagens de sistema do atendimento aberto e interage com os menus do Opa para marcar a pendência conforme as regras do Termostato. Essa marcação altera o atendimento no próprio Opa, utilizando a sessão do usuário.
+- Os links de URL e IP externo do cliente no Opa são adaptados para abrir o mesmo endereço em `/adm.php` quando o usuário clica. O módulo IXC Dev Tools, quando ativado, funciona nas páginas `adm.php`, lê seus elementos para oferecer ferramentas no painel do Chrome DevTools e pode alterar a interface local dessas páginas. O módulo usa o domínio da aba para organizar seus controles.
 
 ## Armazenamento e conservação
 
@@ -25,6 +26,8 @@ O armazenamento de sessão do Chrome contém identificadores e horários de even
 Escolhas manuais de humor feitas pelo comando interno são salvas localmente por identificador de atendimento até serem removidas pelo comando de releitura. O comando atua apenas na conversa aberta na aba ativa do Opa.
 
 O Termostato guarda localmente, na chave `ixcOpa`, identificadores dos atendimentos, categoria e nota do humor, quantidade de mensagens analisadas, horários e registros de pendência marcada ou bloqueada. Não salva o texto das mensagens nesse cache. Registros com mais de sete dias são removidos quando o módulo carrega o armazenamento. Desativar o módulo não apaga o cache nem desfaz pendências já marcadas.
+
+O IXC Dev Tools guarda localmente a opção de ativação e, quando usado, o estado dos painéis fixados por domínio na chave `fixedModals`.
 
 ## Acesso a páginas e compartilhamento
 
@@ -37,6 +40,8 @@ O Termofy não envia os dados acessados a servidores próprios do desenvolvedor,
 ## Controles do usuário
 
 No popup da extensão, o usuário pode desativar o Termofy, os avisos visuais, os cartões em outras abas, as notificações do sistema, os avisos de novas mensagens e o agrupamento por etiqueta. A seção **Termostato** permite desativar o módulo, o humor e a pendência automática separadamente. Desativar Termofy também pausa esses recursos; uma ação já enviada ao Opa pode concluir sua confirmação.
+
+A seção **IXC** permite ativar ou desativar o IXC Dev Tools, inicialmente desligado. A mudança em páginas `adm.php` já abertas passa a valer após recarregá-las.
 
 ## Contato e alterações
 
