@@ -8,3 +8,59 @@ main{min-width:0;padding:26px clamp(28px,5vw,76px) 34px}.breadcrumbs{display:fle
 @media(max-width:800px){.topbar{height:62px;padding:0 18px;gap:13px}.menu-button{display:block}.topbar-actions{gap:12px}.topbar-actions .github-link{display:none}.layout{display:block}.sidebar{position:fixed;top:62px;left:0;bottom:0;z-index:25;width:min(290px,84vw);height:auto;transform:translateX(-100%);transition:transform .2s ease;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.sidebar-backdrop:not([hidden]){position:fixed;inset:62px 0 0;background:#0d1b2b77;z-index:24}main{padding:22px 20px 30px}.breadcrumbs{margin-bottom:25px}.doc-section{margin-bottom:40px;padding-bottom:40px}.feature-grid,.mini-grid{grid-template-columns:1fr}.feature-grid a{min-height:0}.feature-grid b{margin-top:8px}.link-cards{grid-template-columns:1fr}.product-shot{margin-left:-8px;margin-right:-8px}.intro h1{font-size:39px}}
 @media(max-width:400px){.brand{font-size:15px}.brand small{font-size:10px}.topbar-actions a{font-size:11px}.topbar-actions a span{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sidebar,.feature-grid a{transition:none!important}}
+
+/* Theme control: dark is the default; a saved light choice overrides it. */
+.theme-switch{position:relative;flex:0 0 auto;width:44px;height:24px;padding:2px;border:1px solid #c7d0db;border-radius:999px;background:#dce3eb;color:#40536b;cursor:pointer;transition:background .18s ease,border-color .18s ease}
+.theme-check{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .18s ease}
+.theme-check svg{width:13px;height:13px;grid-area:1/1}.theme-moon{display:none}
+[data-theme="dark"] .theme-switch{background:#415065;border-color:#596a80;color:#dbe7f5}
+[data-theme="dark"] .theme-check{transform:translateX(20px);background:#172638}
+[data-theme="dark"] .theme-sun{display:none}
+[data-theme="dark"] .theme-moon{display:block}
+
+[data-theme="dark"]{color-scheme:dark;--ink:#e7edf5;--muted:#acbbcb;--line:#344456;--soft:#223247;--orange:#e87905;--orange-dark:#ffb468;--navy:#f1f6fc;--blue:#9cc9ff;--shadow:0 8px 30px rgba(0,0,0,.16)}
+[data-theme="dark"] body{background:#111b28;color:var(--ink)}
+[data-theme="dark"] .topbar{background:#192637}
+[data-theme="dark"] .brand{color:var(--ink)}
+[data-theme="dark"] .brand:hover{color:var(--ink)}
+[data-theme="dark"] .brand img{background:#28394d}
+[data-theme="dark"] .brand small,[data-theme="dark"] .topbar-actions a{color:#b8c8da}
+[data-theme="dark"] .topbar-actions a:first-child{color:var(--orange-dark)}
+[data-theme="dark"] .menu-button{background:#223146;border-color:var(--line)}
+[data-theme="dark"] .menu-button span{background:#dce7f4}
+[data-theme="dark"] .sidebar{background:#152233}
+[data-theme="dark"] .search-wrap input{background:#1d2b3d;border-color:#43536a;color:var(--ink)}
+[data-theme="dark"] .search-wrap input::placeholder,[data-theme="dark"] .search-icon{color:#a2b2c5}
+[data-theme="dark"] .search-key{border-color:#46566b;color:#b4c1cf}
+[data-theme="dark"] .nav-heading,[data-theme="dark"] .sidebar-foot{color:#a2b2c5}
+[data-theme="dark"] .sidebar nav a{color:#bdcad9}
+[data-theme="dark"] .sidebar nav a:hover{background:#243449;color:var(--ink)}
+[data-theme="dark"] .sidebar nav a.active{background:#3b2d27;color:#ffba70}
+[data-theme="dark"] .breadcrumbs,[data-theme="dark"] .breadcrumbs span:last-child{color:#a8b7c9}
+[data-theme="dark"] .eyebrow{background:#3b2b24;color:#ffbc78}
+[data-theme="dark"] .intro .lead{color:#bfccda}
+[data-theme="dark"] .button.secondary{border-color:#4a5c70;color:#d9e6f4}
+[data-theme="dark"] .button.secondary:hover{background:#26384d}
+[data-theme="dark"] .feature-grid a{background:#1b2a3b;border-color:var(--line);color:var(--ink)}
+[data-theme="dark"] .feature-grid a:hover{border-color:#b77637}
+[data-theme="dark"] .feature-icon.orange{background:#4c3223;color:#ffb56c}
+[data-theme="dark"] .feature-icon.blue{background:#253c58;color:#a8ceff}
+[data-theme="dark"] .feature-icon.green{background:#203f3c;color:#9be2c7}
+[data-theme="dark"] .product-shot{background:#192637}
+[data-theme="dark"] .product-shot figcaption{color:#abb9c8}
+[data-theme="dark"] .steps li{border-color:var(--line)}
+[data-theme="dark"] .steps li:before{background:#463122;color:#ffb568}
+[data-theme="dark"] .callout{background:#1d354c;color:#d1e8ff}
+[data-theme="dark"] .callout.warning{background:#3a3025;color:#f4d5a5}
+[data-theme="dark"] .mini-grid>div{background:#1b2a3b}
+[data-theme="dark"] .table-wrap th{background:#233348;color:#d8e6f6}
+[data-theme="dark"] .table-wrap td:first-child{color:#e4edf7}
+[data-theme="dark"] .doc-section code{background:#2b3b4e;color:#ebf3fc}
+[data-theme="dark"] .status-pill.amber{background:#5a3f24;color:#ffe1af}
+[data-theme="dark"] .status-pill.red{background:#573035;color:#ffd5d5}
+[data-theme="dark"] .faq-list summary{color:#e4ecf7}
+[data-theme="dark"] .faq-list summary:after{color:#bdcad8}
+[data-theme="dark"] .link-cards a:hover{background:#283449;border-color:#a86c38}
+[data-theme="dark"] .link-cards strong{color:#ffb468}
+[data-theme="dark"] .page-footer,[data-theme="dark"] .page-footer a,[data-theme="dark"] .on-this-page p,[data-theme="dark"] .on-this-page a{color:#abb9c9}
+@media(prefers-reduced-motion:reduce){.theme-switch,.theme-check{transition:none}}

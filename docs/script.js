@@ -5,6 +5,21 @@
   const search = document.getElementById('docSearch');
   const links = [...document.querySelectorAll('#docNav a')];
   const sections = [...document.querySelectorAll('.doc-section')];
+  const themeSwitch = document.getElementById('themeSwitch');
+
+  function updateThemeSwitch() {
+    const dark = document.documentElement.dataset.theme !== 'light';
+    themeSwitch.setAttribute('aria-checked', String(dark));
+    themeSwitch.title = dark ? 'Alternar para tema claro' : 'Alternar para tema escuro';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#111b28' : '#ffffff';
+  }
+  updateThemeSwitch();
+  themeSwitch.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('termofy-docs-theme', next); } catch (_) {}
+    updateThemeSwitch();
+  });
 
   function closeMenu() {
     sidebar.classList.remove('open');
