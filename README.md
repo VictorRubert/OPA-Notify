@@ -2,6 +2,8 @@
 
 Extensão Chrome que avisa quando um atendimento entra ou sai de **Meus atendimentos** no [Opa! Suite](https://suporte.ixcsoft.com.br/).
 
+O [guia de uso do Termofy](docs/index.html) fica em `docs/`, separado dos arquivos da extensão e preparado para publicação pelo GitHub Pages.
+
 ## Compatibilidade
 
 Endereços suportados: `https://suporte.ixcsoft.com.br/` e `https://opasuiteapi.ixcsoft.com.br/customer-service/in-progress`. As rotas dos dois domínios são reconhecidas, permitindo navegar sem perder o monitoramento.
