@@ -4,7 +4,7 @@
   const t = window.IXCOpa;
   if (!t || t.notifyIntegration) return;
   t.notifyIntegration = true;
-  t.VERSAO = '2.22.0';
+  t.VERSAO = '2.23.0';
   const overrideKey = 'termofyMoodOverrides';
   const levels = {
     0: { categoria: 'desconhecido', media: 0 },

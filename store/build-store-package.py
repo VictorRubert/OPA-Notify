@@ -1,6 +1,6 @@
 """Build a Chrome Web Store ZIP from a tested Termofy release ZIP.
 
-The source release keeps the untouched Termostato distribution for auditing.
+The source release keeps byte-identical Termostato source and tests for auditing.
 The upload ZIP includes only runtime files and has one manifest at its root.
 """
 

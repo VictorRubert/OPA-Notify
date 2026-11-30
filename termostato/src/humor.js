@@ -83,54 +83,6 @@ IXCOpa.humor = (function () {
     let colaboracao = false;    // "segue o print", "já testei"... → satisfação começa aqui
     let menorTermo = 0;         // termo mais negativo da mensagem (para separar relato de frustração)
 
-    // 00) Contexto da frase: marca trechos (fala de terceiro, hipótese, citação, antes do "mas")
-    const zonas = [];
-    for (const c of regras.contextos || []) {
-      c.re.lastIndex = 0;
-      let m;
-      while ((m = c.re.exec(texto))) {
-        if (!m[0].trim()) { c.re.lastIndex++; continue; }
-        zonas.push({ ini: m.index, fim: m.index + m[0].length, ...c, trecho: m[0].trim() });
-        if (c.entende) mapeada = true; // relato de terceiro/citação = mensagem entendida (😐), não "?"
-      }
-    }
-    if (regras.contraste) {
-      regras.contraste.lastIndex = 0;
-      let m, ultimo = -1;
-      while ((m = regras.contraste.exec(texto))) ultimo = m.index;
-      if (ultimo > 0) {
-        zonas.push({ ini: 0, fim: ultimo, tipo: 'antes do "mas"', fatorNeg: regras.fatorAntesDoContraste,
-          fatorPos: regras.fatorAntesDoContraste, manterRevolta: true });
-      }
-    }
-    const zonasAvisadas = new Set();
-    const ajustarPorContexto = (p, pesoOriginal, pos, termo) => {
-      let r = p;
-      for (const z of zonas) {
-        if (pos < z.ini || pos >= z.fim) continue;
-        if (r < 0 && z.manterRevolta && pesoOriginal <= regras.pesoRevolta) continue;
-        const f = r < 0 ? z.fatorNeg : z.fatorPos;
-        if (f === 1) continue;
-        r *= f;
-        if (!zonasAvisadas.has(z.tipo + termo)) {
-          zonasAvisadas.add(z.tipo + termo);
-          sinais.push(`contexto: ${z.tipo} → "${termo}" x${f}`);
-        }
-      }
-      return Math.round(r * 100) / 100;
-    };
-
-    // 0a) Desculpas do próprio cliente ("perdão pela demora") → cordialidade, não reclamação
-    for (const re of regras.padroesDesculpas || []) {
-      re.lastIndex = 0;
-      texto = texto.replace(re, (m) => {
-        mapeada = true;
-        positivo += regras.pesoDesculpa;
-        sinais.push(`desculpa do cliente: "${m.trim()}" (+${regras.pesoDesculpa})`);
-        return ' '.repeat(m.length);
-      });
-    }
-
     // 0) Operações no sistema ("remover cadastros do cliente") → neutras
     for (const re of regras.padroesOperacionais || []) {
       re.lastIndex = 0;
@@ -140,6 +92,21 @@ IXCOpa.humor = (function () {
         return ' '.repeat(m.length);
       });
     }
+
+    // 0b) Contexto da frase: sentido técnico/literal de palavras "negativas"
+    //     ("relatório da Anatel", "lixo eletrônico", "nunca mais travou") → neutro (ou positivo)
+    for (const ctx of regras.contextosNeutros || []) {
+      ctx.re.lastIndex = 0;
+      texto = texto.replace(ctx.re, (m) => {
+        mapeada = true;
+        if (ctx.peso > 0) positivo += ctx.peso;
+        if (ctx.peso < 0) negativo += ctx.peso;
+        sinais.push(`contexto: ${ctx.nome}: "${m.trim()}" (${ctx.peso > 0 ? '+' : ''}${ctx.peso})`);
+        return ' '.repeat(m.length);
+      });
+    }
+    const textoContexto = texto.replace(/\s+/g, ' ').trim(); // sem os trechos neutralizados
+    const termosNegativos = []; // { termo, p, negacao } – para a regra da palavra isolada
 
     // 1) Termos (mais longos primeiro; o trecho casado é apagado para não contar 2x)
     for (const { termo, peso, re } of termosCompilados()) {
@@ -170,9 +137,8 @@ IXCOpa.humor = (function () {
           p = regras.pesoNegativoNegado;
           sinais.push(`negação+"${termo}" (+${p})`);
         }
-        p = ajustarPorContexto(p, peso, offset + antes.length, termo);
         if (p > 0) positivo += p;
-        if (p < 0) negativo += p;
+        if (p < 0) { negativo += p; termosNegativos.push({ termo, p, negacao: negado && peso > 0 }); }
         if (p <= regras.pesoRevolta) revolta = true;
         if (p < menorTermo) menorTermo = p;
         if (regras.frasesIronicas.includes(termo)) ironiaExplicita = termo;
@@ -241,7 +207,8 @@ IXCOpa.humor = (function () {
     }
 
     // 1e) Informação relevante: cliente detalhando o problema está colaborando → positivo
-    const cobranca = regras.cobrancas.test(norm0);
+    // cobrança olha o texto SEM os trechos de contexto ("E aí, tudo bem?" não é cobrança)
+    const cobranca = regras.cobrancas.test(textoContexto);
     const podeInformar = semRevolta && !cobranca && menorTermo > regras.frustracaoMax && !caps0;
     const temDetalhe = regras.marcadoresExplicacao.test(' ' + norm0 + ' ') || regras.termosDetalhe.test(' ' + norm0 + ' ') || /\d/.test(norm0);
     let informativa = false;
@@ -252,6 +219,16 @@ IXCOpa.humor = (function () {
       positivo += regras.pesoInformativa;
       mapeada = true;
       sinais.push('relato detalhado (neutro)');
+    }
+
+    // 1f) Palavra isolada: o único negativo da mensagem é um termo ambíguo ("demora", "outro sistema",
+    //     "de novo"...) sem nenhum outro sinal de reclamação → a frase como um todo não é estresse
+    const ambiguos = regras.termosAmbiguos || [];
+    if (!informativa && negativo < (regras.limitePalavraIsolada ?? -0.5) && termosNegativos.length &&
+        termosNegativos.every((t) => ambiguos.includes(t.termo) && !t.negacao) &&
+        semRevolta && !cobranca && !caps0) {
+      negativo = regras.limitePalavraIsolada ?? -0.5;
+      sinais.push(`palavra isolada sem outra reclamação: "${termosNegativos.map((t) => t.termo).join('", "')}" (máx ${negativo})`);
     }
 
         if (/^\s*\?{1,2}\s*$/.test(textoOriginal)) { negativo += -0.5; mapeada = true; sinais.push('"?" sozinho: cobrando resposta (-0.5)'); }

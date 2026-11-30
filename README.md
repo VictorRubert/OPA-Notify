@@ -1,4 +1,4 @@
-# Termofy v2.0.9
+# Termofy v2.0.10
 
 Extensão Chrome que avisa quando um atendimento entra ou sai de **Meus atendimentos** no [Opa! Suite](https://suporte.ixcsoft.com.br/).
 
@@ -46,7 +46,7 @@ O popup reúne o estado da fila, os cinco atendimentos recentes e atalhos para N
 - Os cabeçalhos dos grupos mostram um ponto laranja pulsante quando uma conversa do grupo recebe mensagem do cliente. O ponto some ao abrir a conversa; com movimento reduzido no sistema, ele fica estático.
 - **Visual:** destaque roxo, tipo de preenchimento.
 - **Som:** escolha do áudio, arquivo personalizado e volume.
-- **Termostato:** humor do cliente e pendência externa automática na interface nova. Os dois recursos começam ligados e podem ser desativados separadamente. Desativar Termofy também pausa o Termostato. O humor analisa as cinco últimas mensagens carregadas da conversa aberta; os outros cartões mostram o último resultado salvo. A pendência segue as regras originais de tempo (5 minutos a 8 horas), etiquetas e estado manual. Sem “Nesta fila”, utiliza a abertura como referência.
+- **Termostato 2.23.0:** humor do cliente e pendência externa automática na interface nova. Os dois recursos começam ligados e podem ser desativados separadamente. Desativar Termofy também pausa o Termostato. O humor analisa as cinco últimas mensagens carregadas da conversa aberta; os outros cartões mostram o último resultado salvo. A pendência segue as regras de tempo (5 minutos a 8 horas), etiquetas e estado manual. A versão 2.23.0 melhora a leitura de frases de contexto e registra desmarcações manuais de pendência. Sem “Nesta fila”, utiliza a abertura como referência.
 - **IXC:** os links de URL e IP externo do cliente abrem diretamente o endereço `/adm.php` nas duas interfaces do Opa. O **IXC Dev Tools** pode ser ligado ou desligado no popup; começa desligado. Recarregue páginas `adm.php` já abertas após mudar a opção. Ao usar a integração, desative a extensão Box Tools Network separada para evitar ações duplicadas.
 - **Manutenção:** campo de uso interno.
 
