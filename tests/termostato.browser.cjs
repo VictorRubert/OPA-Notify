@@ -24,7 +24,7 @@ const html = `<main style="background:#f7f8fa">
    await page.addInitScript(() => {
     window.saved = {termostatoPendingEnabled:false,groupByTag:true};
     window.changes=[];window.runtimeListeners=[];
-    window.chrome={runtime:{id:'notify-test',getManifest:()=>({version:'2.0.10'}),onMessage:{addListener:f=>runtimeListeners.push(f)},sendMessage:async()=>({success:true})},storage:{local:{
+    window.chrome={runtime:{id:'notify-test',getManifest:()=>({version:'2.0.9'}),onMessage:{addListener:f=>runtimeListeners.push(f)},sendMessage:async()=>({success:true})},storage:{local:{
      get:(keys,cb)=>{const result=typeof keys==='string'?{[keys]:saved[keys]}:{...saved};if(cb){cb(result);return;}return Promise.resolve(result);},
      set:async values=>{const delta={};for(const [k,v] of Object.entries(values)){delta[k]={newValue:v};saved[k]=v;}changes.forEach(f=>f(delta,'local'));}
     },onChanged:{addListener:f=>changes.push(f)}}};
@@ -51,7 +51,7 @@ const html = `<main style="background:#f7f8fa">
    const inactivityBox = await page.locator('.opa-notify-inactivity-tag').boundingBox();
    assert(inactivityBox.x >= moodBox.x + moodBox.width, 'inactivity must be to the right of emoji');
    assert(Math.abs((inactivityBox.y+inactivityBox.height/2)-(moodBox.y+moodBox.height/2)) < 2, 'same row');
-   assert.equal(await page.evaluate(()=>IXCOpa.VERSAO),'2.23.0');
+   assert.equal(await page.evaluate(()=>IXCOpa.VERSAO),'2.22.0');
    const status = value => page.evaluate(value => new Promise(resolve => runtimeListeners.find(fn => fn({type:'TERMOFY_STATUS_COMMAND',value},{},resolve) === true)),value);
    for(const [level,category] of [[0,'desconhecido'],[1,'furioso'],[2,'bravo'],[3,'neutro'],[4,'satisfeito'],[5,'encantado']]) {
     assert.equal((await status(String(level))).success,true);
@@ -84,7 +84,7 @@ const html = `<main style="background:#f7f8fa">
    await page.evaluate(()=>document.querySelector('main').style.background='#202536');
    await page.waitForFunction(()=>document.querySelector('[data-opa-groups-theme="dark"]'));
    await page.locator('.ixc-selo').hover();
-   assert.match(await page.locator('.ixc-selo__tooltip').innerText(),/2\.23\.0/);
+   assert.match(await page.locator('.ixc-selo__tooltip').innerText(),/2\.22\.0/);
    await page.evaluate(()=>chrome.storage.local.set({termostatoHumorEnabled:false}));
    assert.equal(await page.locator('.ixc-selo').count(),0);
    assert.equal(await page.locator('.opa-notify-inactivity-tag').count(),1);
@@ -112,18 +112,9 @@ const html = `<main style="background:#f7f8fa">
    await page.waitForFunction(()=>menuOpens===2);
    await page.waitForTimeout(500);
    assert.equal(await page.evaluate(()=>markClicks),1,'disable must prevent pending menu click');
-   // A manual removal recorded by 2.23.0 must block an automatic re-mark.
-   await page.evaluate(async()=>{
-    IXCOpa.storage.bloquear('chat2');
-    await chrome.storage.local.set({termostatoPendingEnabled:true});
-    IXCOpa.pendencia.check('test-manual-removal');
-   });
-   await page.waitForTimeout(500);
-   assert.equal(await page.evaluate(()=>menuOpens),2,'manual removal must prevent another menu attempt');
-   assert.equal(await page.evaluate(()=>Boolean(saved.ixcOpa?.bloqueados?.chat2)),true);
    assert.deepEqual(errors,[]);
    await page.close();
   }
-  console.log('Termostato: startup, controls, groups, automatic mark, manual removal block and master disable passed on both hosts.');
+  console.log('Termostato: startup preferences, independent controls, native groups/themes, automatic mark and master disable passed on both hosts.');
  } finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

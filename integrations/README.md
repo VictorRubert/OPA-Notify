@@ -1,10 +1,8 @@
 # Termostato integrado
 
-`../termostato/` contém os scripts, estilos, testes e ícones originais do
-Termostato 2.23.0 presente em `OPA-Notify-1.7.0.zip`, sem edição dos arquivos
-copiados. O `manifest.json` e o README internos não entram no repositório: a
-extensão usa o manifesto da raiz, e o ZIP para a Chrome Web Store contém somente
-um manifesto.
+`../termostato/` é uma cópia integral do ZIP Termostato 2.22.0, sem edições,
+incluindo manifest, testes, documentação e ícones. O Chrome utiliza o manifest
+da raiz da Notify. Não instale o manifest interno junto com a Notify.
 
 ## Arquivos de integração
 
@@ -14,8 +12,7 @@ um manifesto.
   os controles da Notify ao objeto CONFIG em memória, limpa os selos ao desligar,
   cancela o cronômetro de pendência e verifica a preferência novamente antes do clique.
   Não modifica arquivos originais nem substitui as regras de humor/pendência.
-- `termostato-originals.json`: versão, ordem de scripts, permissões e SHA-256
-  dos arquivos originais incorporados.
+- `termostato-originals.json`: versão e SHA-256 de cada arquivo original do ZIP.
 - `../popup/` e `../background.js`: controles e valores iniciais das preferências.
 
 Os três controles começam ligados. `enabled` (Ativar Termofy) também pausa
@@ -33,19 +30,17 @@ recarregue o Opa antes de usar a integração.
 
 ## Atualizar apenas o Termostato
 
-1. Substitua scripts, estilos, testes e ícones em `termostato/` pelo conteúdo
-   do novo ZIP, preservando os bytes; mantenha o manifesto e o README internos
-   fora dessa pasta.
+1. Substitua `termostato/` pelo conteúdo completo do novo ZIP, preservando os bytes.
 2. Compare o manifest novo com o anterior. Revise a ordem de carregamento,
    permissões, seletores e interfaces públicas usadas por `termostato.js`.
 3. Atualize `t.VERSAO` no adaptador e a versão exibida no popup.
 4. Gere novamente `termostato-originals.json` a partir dos arquivos do ZIP de
-   origem (não de arquivos editados). Registre versão, ordem, permissões e hashes.
+   origem (não de arquivos editados). Registre a nova versão e hashes SHA-256.
 5. Execute `node termostato/tests/run-all.js`, `node --test tests/*.test.cjs`
    e `node tests/termostato.browser.cjs`, além dos testes de regressão da Notify.
-6. Aumente a versão do Termofy. Para a Chrome Web Store, empacote somente os
-   arquivos de execução com `manifest.json` na raiz usando
-   `store/build-store-package.py`.
+6. Aumente a versão da Notify. Para a Chrome Web Store, empacote somente os
+   arquivos de execução com `manifest.json` na raiz; exclua
+   `termostato/manifest.json` usando `store/build-store-package.py`.
 
 Teste no Opa real antes de distribuir: os testes de navegador utilizam uma
 interface fictícia e APIs Chrome simuladas. Mudanças do fornecedor podem exigir

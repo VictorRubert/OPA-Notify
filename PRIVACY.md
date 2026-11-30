@@ -4,7 +4,7 @@
 
 O Termofy é uma extensão para acompanhar a fila **Meus atendimentos** no Opa! Suite. Esta política descreve os dados acessados pela extensão, onde ficam armazenados e como são usados.
 
-As categorias de dados acessadas são **informações de identificação pessoal** (como nomes de clientes e atendentes), **comunicações pessoais** (mensagens e transcrições carregadas no Opa), **conteúdo do site** (como protocolos, etiquetas e horários dos atendimentos) e **atividade do usuário** no sentido de observar eventos de rede da fila e o uso do menu de pendência externa no Opa. O acesso ocorre para acompanhar e priorizar os atendimentos no Opa! Suite. A extensão não registra cliques, teclado ou rolagem para análise de comportamento.
+As categorias de dados acessadas são **informações de identificação pessoal** (como nomes de clientes e atendentes), **comunicações pessoais** (mensagens e transcrições carregadas no Opa), **conteúdo do site** (como protocolos, etiquetas e horários dos atendimentos) e **atividade do usuário** no sentido de observar eventos de rede da fila do Opa. O acesso ocorre para acompanhar e priorizar os atendimentos no Opa! Suite. A extensão não registra cliques, teclado ou rolagem para análise de comportamento.
 
 ## Dados acessados e finalidade
 
@@ -14,7 +14,7 @@ As categorias de dados acessadas são **informações de identificação pessoal
 - A extensão usa as preferências escolhidas no popup, como canais de aviso, som, volume, duração, posição, etiquetas e destaque visual. Se o usuário escolher um arquivo de áudio personalizado, ele é salvo para reproduzir o som do alerta.
 
 - Quando ativado, o Termostato analisa localmente o texto e as transcrições já disponibilizadas pelo Opa nas últimas cinco mensagens do cliente carregadas na conversa aberta. Usa regras de palavras e contexto para estimar o humor, sem enviar mensagens a serviços de inteligência artificial. Os detalhes da análise podem aparecer ao passar o mouse no selo.
-- A pendência externa automática lê horários, etiquetas e mensagens de sistema do atendimento aberto e interage com os menus do Opa para marcar a pendência conforme as regras do Termostato. Essa marcação altera o atendimento no próprio Opa, utilizando a sessão do usuário. O Termostato observa quando o atendente usa o menu para desmarcar a pendência, a fim de respeitar essa escolha e evitar uma nova marcação automática no atendimento.
+- A pendência externa automática lê horários, etiquetas e mensagens de sistema do atendimento aberto e interage com os menus do Opa para marcar a pendência conforme as regras do Termostato. Essa marcação altera o atendimento no próprio Opa, utilizando a sessão do usuário.
 - Os links de URL e IP externo do cliente no Opa são adaptados para abrir o mesmo endereço em `/adm.php` quando o usuário clica. O módulo IXC Dev Tools, quando ativado, funciona nas páginas `adm.php`, lê seus elementos para oferecer ferramentas no painel do Chrome DevTools e pode alterar a interface local dessas páginas. O módulo usa o domínio da aba para organizar seus controles.
 
 ## Armazenamento e conservação

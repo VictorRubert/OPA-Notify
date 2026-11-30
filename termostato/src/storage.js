@@ -1,10 +1,8 @@
 /* =========================================================
    PERSISTÊNCIA (chrome.storage.local)
    - humor:      último humor medido por atendimento (para a lista)
-   - bloqueados: atendimentos em que alguém DESMARCOU a pendência
-                 (na mão, pelo menu, ou pela aba "Pendências" do popup)
-                 → a extensão NUNCA marca de novo, mesmo que a conversa seja
-                 recarregada sem a mensagem "desmarcou pendência externa"
+   - bloqueados: atendimentos em que o atendente DESMARCOU a pendência
+                 manualmente → a extensão não marca mais automaticamente
 
    Não guardamos o texto das mensagens, só categoria/nota/horário.
    Mantém um cache em memória para leitura síncrona.
@@ -30,45 +28,15 @@ IXCOpa.storage = (function () {
     });
   }
 
-  // Junta o que está salvo (outra aba do Opa pode ter gravado) com o que está em memória.
-  // Bloqueio nunca se perde: uma aba não apaga o bloqueio gravado por outra.
-  const removidosMarcados = new Set(); // ids que ESTA aba viu desmarcados
-  function mesclar(salvo) {
-    if (!salvo) return;
-    dados.bloqueados = { ...(salvo.bloqueados || {}), ...dados.bloqueados };
-    const humor = { ...(salvo.humor || {}) };
-    for (const [id, v] of Object.entries(dados.humor)) if (!humor[id] || (v.ts || 0) >= (humor[id].ts || 0)) humor[id] = v;
-    dados.humor = humor;
-    const marcados = { ...(salvo.marcados || {}), ...dados.marcados };
-    removidosMarcados.forEach((id) => delete marcados[id]);
-    dados.marcados = marcados;
-  }
-
-  function gravar() {
-    if (!IXCOpa.contextoValido()) return; // extensão recarregada sem F5 na aba
-    try {
-      chrome.storage.local.get(KEY, (res) => {
-        if (!IXCOpa.contextoValido()) return;
-        mesclar(res && res[KEY]);
-        chrome.storage.local.set({ [KEY]: dados });
-      });
-    } catch (e) { /* idem */ }
-  }
-
-  function salvar(agora = false) {
+  function salvar() {
     if (!temChrome) return;
     clearTimeout(salvarTimer);
-    if (agora) gravar();
-    else salvarTimer = setTimeout(gravar, 300);
-  }
-
-  // Outra aba gravou: traz os bloqueios/marcações dela
-  if (temChrome && chrome.storage.onChanged) {
-    try {
-      chrome.storage.onChanged.addListener((changes, area) => {
-        if (area === 'local' && changes[KEY] && changes[KEY].newValue) mesclar(changes[KEY].newValue);
-      });
-    } catch (e) { /* ignora */ }
+    salvarTimer = setTimeout(() => {
+      if (!IXCOpa.contextoValido()) return; // extensão recarregada sem F5 na aba
+      try {
+        chrome.storage.local.set({ [KEY]: dados });
+      } catch (e) { /* idem */ }
+    }, 300);
   }
 
   function limparAntigos() {
@@ -98,9 +66,8 @@ IXCOpa.storage = (function () {
     return !!dados.bloqueados[id];
   }
   function bloquear(id) {
-    if (!id) return;
     dados.bloqueados[id] = { ts: Date.now() };
-    salvar(true); // grava na hora: um F5 logo depois não pode perder o bloqueio
+    salvar();
   }
 
   function desbloquear(id) {
@@ -115,16 +82,11 @@ IXCOpa.storage = (function () {
     return !!dados.marcados[id];
   }
   function setMarcadoConhecido(id, sim) {
-    if (sim) { removidosMarcados.delete(id); dados.marcados[id] = { ts: Date.now() }; }
-    else if (dados.marcados[id]) { removidosMarcados.add(id); delete dados.marcados[id]; }
+    if (sim) dados.marcados[id] = { ts: Date.now() };
+    else if (dados.marcados[id]) delete dados.marcados[id];
     else return;
     salvar();
   }
 
-  // Atendimentos que a extensão sabe que estão marcados (para a aba "Pendências" do popup)
-  function listarMarcados() {
-    return Object.entries(dados.marcados).map(([id, v]) => ({ id, ts: v.ts || 0 }));
-  }
-
-  return { carregar, getHumor, setHumor, isBloqueado, bloquear, desbloquear, isMarcadoConhecido, setMarcadoConhecido, listarMarcados, get carregado() { return carregado; } };
+  return { carregar, getHumor, setHumor, isBloqueado, bloquear, desbloquear, isMarcadoConhecido, setMarcadoConhecido, get carregado() { return carregado; } };
 })();
