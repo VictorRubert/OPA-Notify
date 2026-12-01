@@ -16,7 +16,7 @@ Receba avisos quando um atendimento entra ou sai da fila e quando chega uma mens
 
 Organize os cartões por etiquetas, destaque atendimentos novos e veja há quanto tempo um cliente aguarda resposta ou há quanto tempo o atendente aguarda o cliente. O histórico mostra os cinco últimos atendimentos recebidos.
 
-O Termostato integrado mostra um selo de humor calculado localmente a partir das últimas mensagens carregadas na conversa. Na interface nova, também pode marcar a pendência externa automaticamente conforme as regras configuradas. Humor e pendência podem ser desativados separadamente.
+O Termostato integrado mostra um selo de humor calculado localmente a partir das últimas mensagens carregadas na conversa. Na interface nova, também pode marcar a pendência externa automaticamente conforme as regras configuradas. A aba Pendências permite selecionar atendimentos e desmarcar suas pendências no Opa. Humor e marcação automática podem ser desativados separadamente.
 
 Os links de URL e IP externo do cliente abrem diretamente o Opa Externo em `/adm.php`. O IXC Dev Tools pode ser ativado no popup para uso nas páginas `adm.php` e começa desligado.
 
@@ -35,12 +35,12 @@ O Termofy não exige conta própria e não envia o conteúdo dos atendimentos a 
 
 ## Pacote para upload
 
-Use **`Termofy-v2.0.11-ChromeWebStore.zip`**. Ele é gerado a partir do ZIP da versão 2.0.11, com `manifest.json` na raiz e sem `termostato/manifest.json`, testes ou documentação interna. Os scripts e estilos do Termostato continuam no pacote; a pasta original do repositório não é alterada.
+Use **`Termofy-v2.0.11-mesclado-ChromeWebStore.zip`**. Ele é gerado a partir do ZIP mesclado da versão 2.0.11, com `manifest.json` na raiz e sem `termostato/manifest.json`, testes ou documentação interna. Os scripts e estilos do Termostato continuam no pacote.
 
 Para recriar o pacote:
 
 ```sh
-python3 store/build-store-package.py /workspace/releases/Termofy-v2.0.11.zip /workspace/releases/Termofy-v2.0.11-ChromeWebStore.zip
+python3 store/build-store-package.py /workspace/releases/Termofy-v2.0.11-mesclado.zip /workspace/releases/Termofy-v2.0.11-mesclado-ChromeWebStore.zip
 ```
 
 Envie o arquivo ZIP diretamente. Não compacte a pasta que contém o ZIP.
@@ -65,7 +65,7 @@ Marque as seguintes categorias:
 | Informações de autenticação | Não | A extensão usa a sessão já aberta no Opa e não lê senhas ou credenciais. |
 | Local | Não | A extensão não solicita localização. |
 | Histórico da Web | Não | A extensão não registra histórico de navegação; usa o endereço da aba para entregar avisos opcionais. |
-| Atividade do usuário | **Sim** | Na interface nova, a extensão observa os eventos de rede da fila do Opa e repete consultas de leitura já feitas pela página. Não registra cliques, teclado ou rolagem para análise. |
+| Atividade do usuário | **Sim** | Na interface nova, a extensão observa os eventos de rede da fila do Opa e repete consultas de leitura já feitas pela página. Também identifica quando o atendente desmarca uma pendência pelo menu, para não marcá-la novamente. Não usa cliques, teclado ou rolagem para análise de comportamento. |
 
 As três declarações no rodapé do formulário podem ser marcadas: a extensão não vende dados, não os usa para objetivos alheios ao acompanhamento dos atendimentos e não os usa para crédito ou empréstimo. O Opa! Suite continua processando as próprias conversas e as ações feitas na sessão do atendente; a extensão não envia esses dados a um servidor próprio.
 

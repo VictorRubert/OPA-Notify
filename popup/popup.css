@@ -312,3 +312,16 @@ footer {
 .tab-panel > .card { margin-top: 0; }
 .tab-panel > .status-card + .history-card { margin-top: 12px; }
 .tab-panel > .history-card + .card { margin-top: 12px; }
+
+/* Pendências externas */
+.pending-intro { margin: 0 0 10px; }
+.pending-select-all { display: flex; align-items: center; gap: 9px; padding: 8px 0; color: var(--muted); font-size: 11px; font-weight: 650; cursor: pointer; }
+.pending-list { margin: 0; padding: 0; list-style: none; max-height: 260px; overflow-y: auto; scrollbar-width: thin; }
+.pending-item { border-top: 1px solid var(--line); }
+.pending-item label { display: grid; grid-template-columns: 18px minmax(0, 1fr); align-items: start; gap: 9px; padding: 9px 0; cursor: pointer; }
+.pending-item input, .pending-select-all input { width: 15px; height: 15px; margin: 1px 0 0; accent-color: var(--brand); }
+.pending-name { display: block; overflow: hidden; font-size: 12px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.pending-meta { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.pending-item.failed .pending-meta { color: var(--red); }
+.button.pending-unmark { color: var(--brand); border-color: #8a5a1f; }
+.button.pending-unmark:hover:not(:disabled) { background: #3a2f22; border-color: var(--brand); }

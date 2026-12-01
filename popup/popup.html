@@ -24,6 +24,7 @@
     <a href="#visual" id="tab-visual" role="tab" aria-controls="visual" aria-selected="false">Visual</a>
     <a href="#sound" id="tab-sound" role="tab" aria-controls="sound" aria-selected="false">Som</a>
     <a href="#termostato" id="tab-termostato" role="tab" aria-controls="termostato" aria-selected="false">Termostato</a>
+    <a href="#pendencias" id="tab-pendencias" role="tab" aria-controls="pendencias" aria-selected="false">Pendências</a>
     <a href="#ixc" id="tab-ixc" role="tab" aria-controls="ixc" aria-selected="false" aria-label="Ferramentas IXC">IXC</a>
     <a href="#maintenance" id="tab-maintenance" role="tab" aria-controls="maintenance" aria-selected="false" aria-label="Manutenção" title="Manutenção">⋯</a>
   </nav>
@@ -238,10 +239,29 @@
         <input type="checkbox" id="termostatoHumorEnabled"><span class="switch" aria-hidden="true"></span>
       </label>
       <label class="toggle-row">
-        <span><strong>Marcar pendência externa automaticamente</strong><small>No atendimento aberto, marca a partir de 5 minutos, até 8 horas, conforme as regras do Termostato. Não desmarca pendências.</small></span>
+        <span><strong>Marcar pendência externa automaticamente</strong><small>No atendimento aberto, marca a partir de 5 minutos, até 8 horas, conforme as regras do Termostato. Não desmarca pendências e nunca remarca uma pendência que foi desmarcada.</small></span>
         <input type="checkbox" id="termostatoPendingEnabled"><span class="switch" aria-hidden="true"></span>
       </label>
-      <p class="hint">Termostato 2.22.0 integrado. Desative a extensão Termostato separada para evitar execução duplicada.</p>
+      <p class="hint">Termostato 2.23.0 integrado. Desative a extensão Termostato separada para evitar execução duplicada.</p>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="pendencias" role="tabpanel" aria-labelledby="tab-pendencias" hidden>
+      <div class="card">
+      <div class="card-title-row">
+        <h2>Pendências externas</h2>
+        <span class="history-count" id="pendingCount">—</span>
+      </div>
+      <p class="hint pending-intro">Atendimentos de “Meus atendimentos” com pendência externa marcada. Selecione e desmarque vários de uma vez. Os desmarcados não são marcados de novo automaticamente.</p>
+      <label class="pending-select-all" id="pendingSelectAllRow" hidden>
+        <input type="checkbox" id="pendingSelectAll">
+        <span>Selecionar todas</span>
+      </label>
+      <ul class="pending-list" id="pendingList"></ul>
+      <p class="history-empty" id="pendingEmpty">Abra o Opa para ver as pendências.</p>
+      <button class="button pending-unmark" id="pendingUnmark" type="button" disabled>Desmarcar selecionadas</button>
+      <button class="button secondary" id="pendingRefresh" type="button">Atualizar lista</button>
+      <p class="hint" id="pendingHint"></p>
       </div>
     </section>
 

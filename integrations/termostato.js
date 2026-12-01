@@ -4,7 +4,7 @@
   const t = window.IXCOpa;
   if (!t || t.notifyIntegration) return;
   t.notifyIntegration = true;
-  t.VERSAO = '2.22.0';
+  t.VERSAO = '2.23.0';
   const overrideKey = 'termofyMoodOverrides';
   const levels = {
     0: { categoria: 'desconhecido', media: 0 },
@@ -123,6 +123,85 @@
       return { success: true };
     })().then(sendResponse).catch(error => sendResponse({ success: false, error: error.message }));
     return true;
+  });
+
+  // ---- Aba "Pendências" do popup ----
+  // Fila completa de "Meus atendimentos" lida pela Notify (queue-bridge.js), com o
+  // campo de pendência externa do próprio Opa quando ele vem nos dados.
+  let queueSnapshot = null;   // Map id → { protocol, company, externalPending }
+  let queueBuilding = [];
+  const pendingFieldKeys = new Set();
+  window.addEventListener('message', event => {
+    if (event.source !== window || event.origin !== location.origin) return;
+    const data = event.data;
+    if (data?.source !== 'opa-notify-queue-v1') return;
+    if (data.kind === 'reset') { queueBuilding = []; queueSnapshot = null; return; }
+    if (data.kind !== 'page' || !Array.isArray(data.items)) return;
+    if (String(data.view || '').trim().toLocaleLowerCase('pt-BR') !== 'meus atendimentos') {
+      queueBuilding = [];
+      queueSnapshot = null;
+      return;
+    }
+    if (data.page === 1) queueBuilding = [];
+    queueBuilding.push(...data.items);
+    if (data.hasMore) return;
+    queueSnapshot = new Map();
+    for (const item of queueBuilding) {
+      if (!item?.id) continue;
+      (item.pendingKeys || []).forEach(key => pendingFieldKeys.add(key));
+      queueSnapshot.set(item.id, { protocol: item.protocol || '', company: item.company || '', externalPending: item.externalPending ?? null });
+    }
+    queueBuilding = [];
+  });
+
+  function cardName(id) {
+    const card = t.dom.getCard(id);
+    const text = card ? (card.innerText || card.textContent || '').split('\n').map(line => line.trim()).find(Boolean) : '';
+    return (text || '').slice(0, 120);
+  }
+
+  function listPending() {
+    const result = new Map();
+    const add = (id, origin) => {
+      const queued = queueSnapshot?.get(id);
+      const entry = result.get(id) || { id, protocol: queued?.protocol || '', name: queued?.company || cardName(id), origins: [] };
+      if (!entry.origins.includes(origin)) entry.origins.push(origin);
+      result.set(id, entry);
+    };
+    if (queueSnapshot) {
+      for (const [id, item] of queueSnapshot) if (item.externalPending === true) add(id, 'opa');
+    }
+    for (const { id } of t.storage.listarMarcados()) {
+      if (queueSnapshot) {
+        const queued = queueSnapshot.get(id);
+        if (!queued || queued.externalPending === false) continue; // saiu da fila ou o Opa diz que não está marcada
+      } else if (!t.dom.getCard(id) && t.dom.getAtendimentoId() !== id) continue;
+      add(id, 'extensao');
+    }
+    return {
+      items: [...result.values()],
+      queueReady: !!queueSnapshot,
+      queueCount: queueSnapshot ? queueSnapshot.size : null,
+      opaReportsPending: [...(queueSnapshot?.values() || [])].some(item => item.externalPending !== null),
+      pendingFieldKeys: [...pendingFieldKeys]
+    };
+  }
+
+  chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message?.type === 'TERMOSTATO_PENDING_LIST') {
+      if (!modern()) { sendResponse({ success: false, error: 'Abra o Opa na interface nova.' }); return false; }
+      sendResponse({ success: true, ...listPending() });
+      return false;
+    }
+    if (message?.type === 'TERMOSTATO_PENDING_UNMARK') {
+      const ids = Array.isArray(message.ids) ? message.ids.filter(id => typeof id === 'string' && id).slice(0, 100) : [];
+      if (!modern() || !ids.length) { sendResponse({ success: false, error: 'Nada para desmarcar.' }); return false; }
+      t.pendencia.desmarcarVarios(ids)
+        .then(result => sendResponse({ success: result.ok, error: result.erro, results: result.resultados || [] }))
+        .catch(error => sendResponse({ success: false, error: error.message }));
+      return true;
+    }
+    return false;
   });
 
   chrome.storage.onChanged.addListener((changes, area) => {

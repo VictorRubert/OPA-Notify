@@ -23,9 +23,24 @@ test('Bridge observes list packets and only forwards minimal attendance metadata
  const s=setup();
  const raw={_id:'attendance-1',protocolo:'OPA20261145',id_cliente:null,id_user:{nome:'Contato teste',whatsapp:'private'},token:'secret',lastMessage:{mensagem:'private'}};
  s.socket.receive('42'+JSON.stringify([EVENT,{items:[raw],page:1,hasMore:false}]));
- assert.deepEqual(s.messages.filter(m=>m.kind==='page'),[{source:'opa-notify-queue-v1',kind:'page',page:1,hasMore:false,view:'Meus atendimentos',items:[{id:'attendance-1',protocol:'OPA20261145',company:'Contato teste',tags:[],pinned:false,unread:false,cursor:null,activity:null}]}]);
+ assert.deepEqual(s.messages.filter(m=>m.kind==='page'),[{source:'opa-notify-queue-v1',kind:'page',page:1,hasMore:false,view:'Meus atendimentos',items:[{id:'attendance-1',protocol:'OPA20261145',company:'Contato teste',tags:[],pinned:false,unread:false,cursor:null,activity:null,externalPending:null,pendingKeys:[]}]}]);
  assert(s.socket instanceof vm.runInContext('WebSocket',s.context));
  assert.equal(vm.runInContext('WebSocket.OPEN',s.context),1);
+});
+test('Bridge reads the external pending flag from Opa without forwarding its value object',()=>{
+ const s=setup();
+ const items=[
+  {_id:'a',protocolo:'1',pendencia_externa:true},
+  {_id:'b',protocolo:'2',pendenciaExterna:false},
+  {_id:'c',protocolo:'3',pendencias:{externa:true}},
+  {_id:'d',protocolo:'4',pendencia_externa:{data:'2026-11-30',usuario:'private'}},
+  {_id:'e',protocolo:'5'}
+ ];
+ s.socket.receive('42'+JSON.stringify([EVENT,{items,page:1,hasMore:false}]));
+ const page=s.messages.find(m=>m.kind==='page');
+ assert.deepEqual(page.items.map(i=>i.externalPending),[true,false,true,true,null]);
+ assert.deepEqual(page.items[0].pendingKeys,['pendencia_externa']);
+ assert(!JSON.stringify(page).includes('private'));
 });
 test('Bridge preserves original sends, ignores unrelated/history packets and malformed data',()=>{
  const s=setup();

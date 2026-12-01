@@ -20,7 +20,9 @@ IXCOpa.HUMOR_REGRAS = {
   termos: [
     // ---------- 🔴 Estresse forte (-2) ----------
     ['procon', -2], ['reclame aqui', -2], ['anatel', -2], ['advogado', -2],
-    ['vou processar', -2], ['processar voces', -2], ['processar a ixc', -2], ['processo judicial', -2], ['justica', -2],
+    ['vou processar', -2], ['processar voces', -2], ['processar a ixc', -2], ['processo judicial', -2],
+    // "justiça" sozinha não é ameaça; só quando o cliente diz que vai acionar
+    ['justica', 0], ['entrar na justica', -2], ['acionar a justica', -2], ['recorrer a justica', -2], ['levar a justica', -2], ['na justica', -2],
     // "cancelar" sozinho NÃO é ameaça (provedor cancela contrato de cliente o tempo todo).
     // Só estas frases indicam ameaça de cancelar com a IXC:
     ['vou cancelar', -2], ['quero cancelar', -2], ['vamos cancelar', -2], ['cancelar o sistema', -2],
@@ -29,7 +31,9 @@ IXCOpa.HUMOR_REGRAS = {
     // "vou sair" sozinho NÃO é ameaça (almoço, sair do sistema): só com a IXC/vocês
     ['vou sair da ixc', -2], ['vamos sair da ixc', -2], ['sair de voces', -2], ['vou sair de voces', -2], ['trocar de sistema', -2], ['trocar de fornecedor', -2], ['outro sistema', -1],
     ['vou atras de outro', -2], ['vou atras de outra', -2], ['vou procurar outro', -2], ['vou procurar outra', -2],
-    ['procurar outro sistema', -2], ['procurar outra empresa', -2], ['outra empresa', -1.5], ['outro fornecedor', -1.5], ['ir para a concorrencia', -2], ['concorrente', -1],
+    ['procurar outro sistema', -2], ['procurar outra empresa', -2],
+    ['migrar para outro sistema', -2], ['mudar para outro sistema', -2], ['ir para outro sistema', -2], ['trocar por outro sistema', -2],
+    ['mudar de sistema', -2], ['fechar com outra empresa', -2], ['ir para outra empresa', -2], ['vou para outra empresa', -2], ['outra empresa', -1], ['outro fornecedor', -1], ['ir para a concorrencia', -2], ['concorrente', -1],
     ['absurdo', -2], ['palhacada', -2], ['ridiculo', -2], ['vergonha', -2],
     ['descaso', -2], ['falta de respeito', -2], ['desrespeito', -2],
     ['incompetente*', -2], ['incompetencia', -2], ['lixo', -2], ['porcaria', -2],
@@ -38,7 +42,7 @@ IXCOpa.HUMOR_REGRAS = {
 
     // ---------- 🔴 Palavrão (-1.5) ----------
     ['merda', -1.5], ['porra', -1.5], ['pqp', -1.5], ['caralho', -1.5],
-    ['droga', -1.5], ['inferno', -1.5], ['saco', -1], ['puta que pariu', -1.5],
+    ['droga', -1.5], ['inferno', -1.5], ['saco', -1], ['que saco', -1.5], ['saco cheio', -1.5], ['encher o saco', -1.5], ['puta que pariu', -1.5],
 
     // ---------- 🔴 Frustração (-1) ----------
     ['nao funciona', -0.7], ['nao funcionou', -0.6], ['nao funcionando', -0.6],
@@ -48,6 +52,7 @@ IXCOpa.HUMOR_REGRAS = {
     ['continua dando', -0.6], ['continua com', -0.6],
     ['de novo', -0.2], ['novamente', -0.2], ['mais uma vez', -0.5],
     ['ate agora', -1], ['ate hoje', -1], ['ainda nao', -0.4],
+    ['ate agora nada', -1.5], ['ate agora nao', -1], ['ate hoje nada', -1.5], ['ate hoje nao', -1],
     ['ninguem resolve', -1.5], ['ninguem resolveu', -1.5], ['ninguem resolvia', -1.5], ['ninguem responde', -1.5], ['ninguem retorna', -1.5],
     ['sem retorno', -1], ['sem resposta', -1], ['algum retorno', -0.3], ['alguma novidade', -0.3], ['e ai', -0.3], ['alguma resposta', -0.3],
     // ---------- 🔴 Insistência / cobrança de prazo (insatisfação, mesmo em pergunta) ----------
@@ -109,7 +114,7 @@ IXCOpa.HUMOR_REGRAS = {
     ['dias pra', -0.8], ['dias para', -0.8], ['horas pra', -0.8], ['horas para', -0.8],
 
     // ---------- 🙃 Sarcasmo explícito (sempre irônico) ----------
-    ['so que nao', -1.5], ['sqn', -1.5], ['aham sei', -1.5], ['aham', -0.5], ['sei sei', -1],
+    ['so que nao', -1.5], ['sqn', -1.5], ['aham sei', -1.5], ['aham', 0], // "aham" sozinho = "sim" ['sei sei', -1],
     ['ah claro', -1], ['ah claro vou', -1.5], ['claro ne', -1], ['esperar mais', -1], ['esperar ate', -1], ['ta bom ne', -1], ['ta bom entao ne', -1],
     ['ta de brincadeira', -1.5], ['so pode ser brincadeira', -2], ['so pode ser piada', -2],
     ['que piada', -2], ['piada', -1.5], ['de sacanagem', -1.5], ['me engana que eu gosto', -2],
@@ -217,6 +222,68 @@ IXCOpa.HUMOR_REGRAS = {
   padroesOperacionais: [
     /\b(cancel(ar|ei|ou|amento)|remov(er|i|eu)|remocao|exclu(ir|i|iu|sao)|apag(ar|uei)|delet(ar|ei)|desativ(ar|ei|acao)|bloque(ar|ei|io)|suspen(der|di|sao)|estorn(ar|ei|o)|inativ(ar|ei)|transferi(r|ncia)|alter(ar|acao)|trocar|migr(ar|acao)|process(ar|amento))\s+((de|do|da|dos|das|o|a|os|as|um|uma|esse|essa|esses|essas|este|esta|meu|minha|nosso|nossa|todos|todas)\s+){0,3}(\S+\s+){0,2}?(cadastr\w*|contrat\w*|client\w*|produt\w*|plan\w*|bolet\w*|titul\w*|fatur\w*|login\w*|tarefa\w*|ordem|ordens|os|servic\w*|registr\w*|usuari\w*|ite(m|ns)|nota\w*|cobranc\w*|parcela\w*|equipament\w*|onu\w*|conex\w*|lancament\w*|assinant\w*|pedido\w*|remessa\w*|retorno\w*|arquivo\w*|regra\w*|perfil\w*|carne\w*|pix|debito\w*|desconto\w*|venda\w*)/g,
   ],
+
+  // ---------- CONTEXTO DA FRASE (neutro) ----------
+  // Palavras que só são negativas em um sentido. Aqui ficam as frases em que elas têm
+  // sentido técnico ou literal: "relatório da Anatel", "lixo eletrônico", "o pix caiu na conta",
+  // "30 dias para vencimento", "nunca mais travou". O trecho é tirado ANTES dos termos
+  // (como nas operações no sistema). peso: 0 = neutro; positivo quando a frase é boa notícia.
+  // Os padrões rodam no texto normalizado (minúsculo, sem acento).
+  contextosNeutros: [
+    // Anatel como órgão regulador (relatórios, envio de dados), sem reclamação/denúncia no meio
+    { nome: 'Anatel (obrigação/relatório)', peso: 0,
+      re: /(relatori\w*|sici|dici|padr(ao|oes)|exigenc\w*|norma\w*|resoluc\w*|regulament\w*|homologa\w*|portaria|envi\w*|export\w*|arquivo\w*|layout|cadastr\w*|codigo\w*|regras?|scm|outorga|tabela\w*|dados|informac\w*|declarac\w*|coleta|indicador\w*|obrigac\w*|integrac\w*)(?:(?!reclam|denunc|queix|processar)[^.!?]){0,25}?anatel|anatel\s+(exige|pede|pediu|solicita|cobra|determin\w*|regulament\w*|homologa\w*|obriga)/g },
+    { nome: 'lixo eletrônico / lixo literal', peso: 0,
+      re: /lixo eletronico|(caixa|pasta) (de )?lixo|(coleta|taxa|saco|sacos) de lixo|lixeira/g },
+    { nome: 'saco (objeto)', peso: 0, re: /(?<![a-z])sacos? (de|com|plastico)(?![a-z])/g },
+    // Pagamento "caiu" = compensou
+    { nome: 'pagamento caiu (compensou)', peso: 0,
+      re: /(pix|pagamento|pagto|boleto|valor|dinheiro|deposito|transferencia|credito|baixa|retorno|remessa|ted)\s+(ja\s+)?(caiu|cairam)|(caiu|cairam)\s+(na|em|no)\s+(conta|banco|extrato)|caiu a ficha|ja caiu (o|a)\s+(pix|pagamento|valor|deposito|credito|transferencia)/g },
+    // "nunca mais travou" = problema resolvido (boa notícia)
+    { nome: 'nunca mais deu problema', peso: 0.7,
+      re: /nunca mais (travou|caiu|parou|falhou|deu (erro|problema|falha)|apareceu (o |esse |este )?(erro|problema)|aconteceu|(teve|tive|tivemos|deu) (o |esse |este |nenhum )?(problema|erro|falha|travamento)|voltou a (dar|acontecer|travar|cair|aparecer))/g },
+    // Prazos de cobrança/configuração: "30 dias para vencimento", "5 dias para pagar"
+    { nome: 'prazo de configuração', peso: 0,
+      re: /\d+\s*(dias?|horas?)( uteis| corridos)?\s+(pra|para|de|ate o|ate a)\s+(o |a )?(venc|pag|bloque|suspen|carenc|toleran|ger|emit|expir|cobr|envi|fatur|aviso|cort|protest|negativ|compens|baix|cair|credit)\w*/g },
+    { nome: 'prazo/previsão (termo financeiro)', peso: 0,
+      re: /prazo (de|do|da|para|pra) (o |a )?(venc\w*|pag\w*|entrega|validade|carencia|toleranc\w*|bloqueio|suspens\w*|garantia|contrato|fidelidade|cobranca|envio|emissao)|previsao (de|do|da) (o |a )?(receb\w*|faturamento|pag\w*|receita\w*|caixa|venda\w*|entrada\w*|saida\w*|fluxo)/g },
+    // Cumprimento: "E aí, tudo bem?", "Alô, bom dia"
+    { nome: 'cumprimento', peso: 0,
+      re: /(?<![a-z])(e ai|alo)(?=[\s,!.]+(tudo (bem|certo|bom|tranquilo|joia|beleza)|td bem|beleza|blz|pessoal|galera|bom dia|boa tarde|boa noite|como vai|tranquilo))/g },
+    // "Obrigado novamente", "agradeço mais uma vez"
+    { nome: 'agradecimento repetido', peso: 0,
+      re: /(?<=(obrigad[a-z]*|agradec[a-z]*|valeu|vlw|parabens)[\s,!.]+(e\s+)?)(novamente|de novo|mais uma vez)/g },
+    // "Até agora está funcionando", "desde ontem está normal", "e agora funcionou"
+    { nome: 'tempo + boa notícia', peso: 0,
+      re: /(ate (agora|hoje|o momento)|desde (ontem|cedo|manha|hoje)|o dia todo|e agora)(?=[\s,]+(ja\s+|sim\s+)?((esta|ta|segue|continua|ficou|permanece)\s+)?(funcion\w*|normal\w*|rodando|ok|estavel|certo|tudo certo|tudo ok|sem (problema|erro|falha)|perfeito|beleza|tranquilo|deu certo|resolveu|voltou|carregou|abriu))/g },
+    { nome: 'data limite', peso: 0,
+      re: /ate hoje (as|a) \d|(venc\w*|pag\w*|gerad\w*|emitid\w*|lancad\w*|boletos?|faturas?|titulos?)\s+([a-z]+\s+){0,2}ate (hoje|agora)/g },
+    // Outro sistema/empresa/fornecedor como cadastro ou integração (não ameaça de trocar)
+    { nome: 'cadastro/integração (outro sistema, empresa, fornecedor)', peso: 0,
+      re: /(?<![a-z])(integr\w* com|(vieram|veio|vindos?|vindas?|importad\w*|dados|informac\w*|migrad\w*|import\w*|export\w*)\s+(de|do|da|para o|para a|pro|pra)|cadastr\w*|selecion\w*|escolh\w*|vincul\w*|lanc\w*|emitir( para| pra)?|no|na|em)\s+(o |a |um |uma )?(outro sistema|outra empresa|outro fornecedor|outra filial)|(outra empresa|outro fornecedor) (do grupo|filial|cnpj|no cadastro|no sistema)/g },
+    // Cenário: "toda vez que eu clico aparece erro" (explicação, não reclamação)
+    { nome: 'descrição de cenário', peso: 0, re: /toda vez que|todas as vezes que|sempre que/g },
+    // Tempo informativo: "o retorno demora até 2 dias", "costuma demorar"
+    { nome: 'tempo informativo', peso: 0,
+      re: /(?<![a-z])(costuma|normalmente|geralmente|leva|pode|deve) demor\w*|demor\w* (uns|umas|cerca de|em torno de|no maximo|aproximadamente|em media|ate \d|\d)/g },
+    // Encaminhamento: "já falei com o financeiro", "falar com alguém do comercial"
+    { nome: 'encaminhamento para setor', peso: 0,
+      re: /(?<![a-z])ja (falei|conversei|liguei) (com|pro|pra|para) (o |a )?(tecnico|financeiro|comercial|setor|gerente|responsavel|cliente|chefe|dono|ti|suporte|contador|banco|n2|desenvolvimento|time|equipe|supervisor)|falar com alguem (do|da|de) [a-z]+/g },
+    { nome: 'termo técnico', peso: 0,
+      re: /(?<![a-z])(recursos humanos|erro humano|robo (de|da|do) (cobranca|ligac\w*|disparo\w*|mensage\w*|envio|whatsapp|notificac\w*|aviso\w*)|(lanc\w*|conta|relatorio|centro de custo|plano de contas|categoria|registrar)\s+(de |um |o )?prejuizo|(cliente|assinante|escritorio( de advocacia)?|empresa) (e |eh )?(um |uma |de )?advogad\w*)/g },
+  ],
+
+  // ---------- CONTEXTO DA FRASE: palavra isolada ----------
+  // Estes termos só indicam estresse JUNTO com outra reclamação ("de novo" + "não funciona").
+  // Se forem o ÚNICO negativo da mensagem (sem revolta, sarcasmo, "!!", CAPS, emoji negativo
+  // ou cobrança), a mensagem fica no máximo em limitePalavraIsolada (😐 com nota baixa).
+  termosAmbiguos: ['demora', 'demorado', 'muito tempo', 'dias pra', 'dias para', 'horas pra', 'horas para',
+    'toda vez', 'outro sistema', 'outra empresa', 'outro fornecedor', 'concorrente', 'ja falei', 'ja disse',
+    'parado', 'complicado', 'esperando', 'previsao', 'prazo', 'robo', 'humano', 'falar com alguem',
+    'desde ontem', 'desde cedo', 'desde manha', 'o dia todo', 'ate hoje', 'ate agora', 'mesmo problema',
+    'de novo', 'novamente', 'mais uma vez', 'serio', 'como assim', 'e agora', 'e ai', 'alo', 'po', 'poh',
+    'saco', 'nem o', 'nem a', 'caiu', 'parou', 'travou', 'travando', 'sem acesso'],
+  limitePalavraIsolada: -0.5,
 
   // ---------- PERGUNTAS ----------
   // Pergunta sem revolta (cliente perguntando e esperando resposta) não vai para o vermelho:

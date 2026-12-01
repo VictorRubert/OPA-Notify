@@ -87,6 +87,31 @@
       incoming
     };
   }
+  // Pendência externa vinda do próprio Opa (o nome do campo não é documentado:
+  // procura uma chave com "pend" e "extern"). null = o Opa não informou.
+  function externalPendingFlag(item) {
+    if (!item || typeof item !== 'object') return null;
+    for (const [key, value] of Object.entries(item)) {
+      if (!/pend/i.test(key)) continue;
+      if (/extern/i.test(key)) {
+        if (typeof value === 'boolean') return value;
+        if (typeof value === 'number') return value > 0;
+        if (typeof value === 'string') return /^(s|sim|true|1|y|yes)$/i.test(value.trim());
+        if (value && typeof value === 'object') {
+          for (const k of ['status', 'ativo', 'ativa', 'active', 'value', 'marcado', 'marcada']) if (typeof value[k] === 'boolean') return value[k];
+          return true; // objeto preenchido = marcada
+        }
+        if (value === null) return false;
+      } else if (value && typeof value === 'object' && !Array.isArray(value)) {
+        for (const [k, v] of Object.entries(value)) if (/extern/i.test(k) && typeof v === 'boolean') return v;
+      }
+    }
+    return null;
+  }
+  // Só os NOMES dos campos com "pend" (sem valores), para o diagnóstico
+  function pendingKeys(item) {
+    return item && typeof item === 'object' ? Object.keys(item).filter(key => /pend/i.test(key)).slice(0, 10) : [];
+  }
   function messageActivity(message, waitingForCustomer = false, fallbackDate = null) {
     if (!message || message.systemMessage || message.systemNoteMessage) return null;
     const at = [message.data, message.createdAt, fallbackDate]
@@ -193,7 +218,9 @@
           pinned: Boolean(item?.atend_fixado_topo || item?.data_fixacao),
           unread: Boolean(item?.lastMessage?.tipoDestinatario === 'usuarios' && item.lastMessage.statusEnvio?.status && item.lastMessage.statusEnvio.status !== 'read'),
           cursor: messageCursor(item?.lastMessage),
-          activity: messageActivity(item?.lastMessage, item?.aguardandoCliente, item?.update)
+          activity: messageActivity(item?.lastMessage, item?.aguardandoCliente, item?.update),
+          externalPending: externalPendingFlag(item),
+          pendingKeys: pendingKeys(item)
         };
       });
       publish('page', { items, page: payload.page, hasMore: payload.hasMore, view: document.querySelector('[data-tutorial="customer-service-view-selector"]')?.textContent?.trim() || '' });

@@ -43,6 +43,7 @@ async function initialize() {
   await loadSettings();
   await updateStatus();
   statusTimer = setInterval(updateStatus, 3000);
+  loadPendingList();
 }
 
 function setupTabs() {
@@ -86,6 +87,8 @@ function cacheElements() {
     'volume', 'volumeValue', 'soundPreset', 'toastDuration', 'toastDurationValue', 'toastPosition',
     'customSoundArea', 'customSoundFile', 'customSoundName',
     'maintenanceForm', 'maintenanceCommand', 'maintenanceOk',
+    'pendingCount', 'pendingSelectAll', 'pendingSelectAllRow', 'pendingList', 'pendingEmpty',
+    'pendingUnmark', 'pendingRefresh', 'pendingHint',
     'feedback', 'currentCount', 'statusText', 'lastCheck', 'statusDot',
     'attendanceHistory', 'historyEmpty', 'historyCount',
     'groupByTag', 'notifyClientMessages', 'messageScope', 'tagMode', 'groupOptions',
@@ -97,6 +100,14 @@ function cacheElements() {
 }
 
 function bindEvents() {
+  elements.pendingRefresh.addEventListener('click', loadPendingList);
+  elements.pendingUnmark.addEventListener('click', unmarkSelectedPending);
+  elements.pendingSelectAll.addEventListener('change', () => {
+    for (const box of elements.pendingList.querySelectorAll('input[type="checkbox"]:not(:disabled)')) box.checked = elements.pendingSelectAll.checked;
+    updatePendingButton();
+  });
+  elements.pendingList.addEventListener('change', updatePendingButton);
+  document.getElementById('tab-pendencias').addEventListener('click', loadPendingList);
   elements.ixcDevToolsEnabled.addEventListener('change', async () => {
     try {
       await chrome.storage.local.set({ opaDevToolsEnabled: elements.ixcDevToolsEnabled.checked });
@@ -495,4 +506,128 @@ function formatHistoryDate(timestamp) {
     day: '2-digit',
     month: '2-digit'
   })}, ${time}`;
+}
+// ---- Pendências externas (Termostato) ----
+const OPA_TAB_URLS = ['https://suporte.ixcsoft.com.br/*', 'https://opasuiteapi.ixcsoft.com.br/*'];
+let pendingBusy = false;
+let pendingSourceTabId = null;
+
+// A desmarcação deve ir para a mesma aba que forneceu a lista exibida no popup.
+async function sendToOpaTab(message, sourceTabId = null) {
+  const tabs = sourceTabId === null
+    ? await chrome.tabs.query({ url: OPA_TAB_URLS })
+    : [{ id: sourceTabId }];
+  if (!tabs.length) throw new Error('Nenhuma aba do Opa aberta.');
+  tabs.sort((a, b) => Number(b.active) - Number(a.active) || (b.lastAccessed || 0) - (a.lastAccessed || 0));
+  let lastError = null;
+  for (const tab of tabs) {
+    try {
+      const response = await chrome.tabs.sendMessage(tab.id, message, { frameId: 0 });
+      if (response?.success) return { ...response, sourceTabId: tab.id };
+      lastError = new Error(response?.error || 'O Opa não respondeu.');
+    } catch {
+      lastError = new Error('Recarregue a aba do Opa (F5) para conectar a extensão.');
+    }
+    if (sourceTabId !== null) break;
+  }
+  throw lastError;
+}
+
+function pendingOrigin(item) {
+  if (item.origins.includes('opa')) return 'marcada no Opa';
+  return 'marcada (vista pela extensão)';
+}
+
+function renderPendingList(response) {
+  const list = elements.pendingList;
+  list.replaceChildren();
+  const items = response.items || [];
+  for (const item of items) {
+    const li = document.createElement('li');
+    li.className = 'pending-item';
+    li.dataset.id = item.id;
+    const label = document.createElement('label');
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.value = item.id;
+    const text = document.createElement('span');
+    const name = document.createElement('span');
+    name.className = 'pending-name';
+    name.textContent = item.name || 'Atendimento sem nome';
+    const meta = document.createElement('span');
+    meta.className = 'pending-meta';
+    meta.textContent = [item.protocol, pendingOrigin(item)].filter(Boolean).join(' · ');
+    text.append(name, meta);
+    label.append(box, text);
+    li.append(label);
+    list.append(li);
+  }
+  elements.pendingCount.textContent = String(items.length);
+  elements.pendingSelectAll.checked = false;
+  elements.pendingSelectAllRow.hidden = items.length < 2;
+  elements.pendingEmpty.hidden = items.length > 0;
+  elements.pendingEmpty.textContent = response.queueReady
+    ? 'Nenhum atendimento com pendência externa em “Meus atendimentos”.'
+    : 'Nenhuma pendência encontrada. Deixe “Meus atendimentos” aberto no Opa e atualize.';
+  elements.pendingHint.textContent = response.queueReady && !response.opaReportsPending
+    ? 'A lista mostra as pendências que a extensão marcou ou viu marcadas. Marcadas por outra pessoa só aparecem depois que o atendimento for aberto.'
+    : '';
+  updatePendingButton();
+}
+
+function updatePendingButton() {
+  const selected = elements.pendingList.querySelectorAll('input[type="checkbox"]:checked').length;
+  elements.pendingUnmark.disabled = pendingBusy || selected === 0;
+  elements.pendingUnmark.textContent = selected ? `Desmarcar selecionadas (${selected})` : 'Desmarcar selecionadas';
+}
+
+async function loadPendingList() {
+  if (pendingBusy) return;
+  try {
+    const response = await sendToOpaTab({ type: 'TERMOSTATO_PENDING_LIST' });
+    pendingSourceTabId = response.sourceTabId;
+    renderPendingList(response);
+  } catch (error) {
+    pendingSourceTabId = null;
+    elements.pendingList.replaceChildren();
+    elements.pendingCount.textContent = '—';
+    elements.pendingSelectAllRow.hidden = true;
+    elements.pendingEmpty.hidden = false;
+    elements.pendingEmpty.textContent = error.message;
+    elements.pendingHint.textContent = '';
+    updatePendingButton();
+  }
+}
+
+async function unmarkSelectedPending() {
+  const ids = [...elements.pendingList.querySelectorAll('input[type="checkbox"]:checked')].map(box => box.value);
+  if (!ids.length || pendingBusy) return;
+  if (pendingSourceTabId === null) { showFeedback('Atualize a lista de pendências antes de desmarcar.', true); return; }
+  pendingBusy = true;
+  setBusy(elements.pendingUnmark, true, `Desmarcando ${ids.length}...`);
+  elements.pendingRefresh.disabled = true;
+  try {
+    const response = await sendToOpaTab({ type: 'TERMOSTATO_PENDING_UNMARK', ids }, pendingSourceTabId);
+    const results = response.results || [];
+    const failed = results.filter(result => !result.ok);
+    pendingBusy = false;
+    await loadPendingList();
+    for (const result of failed) {
+      const li = elements.pendingList.querySelector(`li[data-id="${CSS.escape(result.id)}"]`);
+      if (!li) continue;
+      li.classList.add('failed');
+      li.querySelector('.pending-meta').textContent = `Não desmarcada: ${result.motivo || 'erro desconhecido'}`;
+    }
+    const done = results.length - failed.length;
+    showFeedback(failed.length
+      ? `${done} desmarcada(s), ${failed.length} com falha. Veja os motivos na lista.`
+      : `${done} pendência(s) desmarcada(s).`, failed.length > 0);
+  } catch (error) {
+    showFeedback(error.message, true);
+  } finally {
+    pendingBusy = false;
+    setBusy(elements.pendingUnmark, false);
+    elements.pendingRefresh.disabled = false;
+    updatePendingButton();
+  }
 }

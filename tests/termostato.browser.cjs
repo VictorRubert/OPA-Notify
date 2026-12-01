@@ -51,7 +51,7 @@ const html = `<main style="background:#f7f8fa">
    const inactivityBox = await page.locator('.opa-notify-inactivity-tag').boundingBox();
    assert(inactivityBox.x >= moodBox.x + moodBox.width, 'inactivity must be to the right of emoji');
    assert(Math.abs((inactivityBox.y+inactivityBox.height/2)-(moodBox.y+moodBox.height/2)) < 2, 'same row');
-   assert.equal(await page.evaluate(()=>IXCOpa.VERSAO),'2.22.0');
+   assert.equal(await page.evaluate(()=>IXCOpa.VERSAO),'2.23.0');
    const status = value => page.evaluate(value => new Promise(resolve => runtimeListeners.find(fn => fn({type:'TERMOFY_STATUS_COMMAND',value},{},resolve) === true)),value);
    for(const [level,category] of [[0,'desconhecido'],[1,'furioso'],[2,'bravo'],[3,'neutro'],[4,'satisfeito'],[5,'encantado']]) {
     assert.equal((await status(String(level))).success,true);
@@ -84,7 +84,7 @@ const html = `<main style="background:#f7f8fa">
    await page.evaluate(()=>document.querySelector('main').style.background='#202536');
    await page.waitForFunction(()=>document.querySelector('[data-opa-groups-theme="dark"]'));
    await page.locator('.ixc-selo').hover();
-   assert.match(await page.locator('.ixc-selo__tooltip').innerText(),/2\.22\.0/);
+   assert.match(await page.locator('.ixc-selo__tooltip').innerText(),/2\.23\.0/);
    await page.evaluate(()=>chrome.storage.local.set({termostatoHumorEnabled:false}));
    assert.equal(await page.locator('.ixc-selo').count(),0);
    assert.equal(await page.locator('.opa-notify-inactivity-tag').count(),1);

@@ -1,10 +1,10 @@
 # Política de Privacidade do Termofy
 
-Última atualização em 30 de novembro de 2026.
+Última atualização em 1º de dezembro de 2026.
 
 O Termofy é uma extensão para acompanhar a fila **Meus atendimentos** no Opa! Suite. Esta política descreve os dados acessados pela extensão, onde ficam armazenados e como são usados.
 
-As categorias de dados acessadas são **informações de identificação pessoal** (como nomes de clientes e atendentes), **comunicações pessoais** (mensagens e transcrições carregadas no Opa), **conteúdo do site** (como protocolos, etiquetas e horários dos atendimentos) e **atividade do usuário** no sentido de observar eventos de rede da fila do Opa. O acesso ocorre para acompanhar e priorizar os atendimentos no Opa! Suite. A extensão não registra cliques, teclado ou rolagem para análise de comportamento.
+As categorias de dados acessadas são **informações de identificação pessoal** (como nomes de clientes e atendentes), **comunicações pessoais** (mensagens e transcrições carregadas no Opa), **conteúdo do site** (como protocolos, etiquetas, horários e estado de pendência dos atendimentos) e **atividade do usuário** no sentido de observar eventos de rede da fila e o uso do menu de pendência externa no Opa. O acesso ocorre para acompanhar e priorizar os atendimentos no Opa! Suite. A extensão não registra cliques, teclado ou rolagem para análise de comportamento.
 
 ## Dados acessados e finalidade
 
@@ -14,7 +14,7 @@ As categorias de dados acessadas são **informações de identificação pessoal
 - A extensão usa as preferências escolhidas no popup, como canais de aviso, som, volume, duração, posição, etiquetas e destaque visual. Se o usuário escolher um arquivo de áudio personalizado, ele é salvo para reproduzir o som do alerta.
 
 - Quando ativado, o Termostato analisa localmente o texto e as transcrições já disponibilizadas pelo Opa nas últimas cinco mensagens do cliente carregadas na conversa aberta. Usa regras de palavras e contexto para estimar o humor, sem enviar mensagens a serviços de inteligência artificial. Os detalhes da análise podem aparecer ao passar o mouse no selo.
-- A pendência externa automática lê horários, etiquetas e mensagens de sistema do atendimento aberto e interage com os menus do Opa para marcar a pendência conforme as regras do Termostato. Essa marcação altera o atendimento no próprio Opa, utilizando a sessão do usuário.
+- A pendência externa automática lê horários, etiquetas e mensagens de sistema do atendimento aberto e interage com os menus do Opa para marcar a pendência conforme as regras do Termostato. O Termofy também lê o estado de pendência quando o Opa o informa na fila, observa quando o atendente a desmarca pelo menu e permite desmarcar atendimentos selecionados na aba **Pendências**. Essas ações alteram os atendimentos no próprio Opa, utilizando a sessão do usuário.
 - Os links de URL e IP externo do cliente no Opa são adaptados para abrir o mesmo endereço em `/adm.php` quando o usuário clica. O módulo IXC Dev Tools, quando ativado, funciona nas páginas `adm.php`, lê seus elementos para oferecer ferramentas no painel do Chrome DevTools e pode alterar a interface local dessas páginas. O módulo usa o domínio da aba para organizar seus controles.
 
 ## Armazenamento e conservação
@@ -39,7 +39,7 @@ O Termofy não envia os dados acessados a servidores próprios do desenvolvedor,
 
 ## Controles do usuário
 
-No popup da extensão, o usuário pode desativar o Termofy, os avisos visuais, os cartões em outras abas, as notificações do sistema, os avisos de novas mensagens e o agrupamento por etiqueta. A seção **Termostato** permite desativar o módulo, o humor e a pendência automática separadamente. Desativar Termofy também pausa esses recursos; uma ação já enviada ao Opa pode concluir sua confirmação.
+No popup da extensão, o usuário pode desativar o Termofy, os avisos visuais, os cartões em outras abas, as notificações do sistema, os avisos de novas mensagens e o agrupamento por etiqueta. A seção **Termostato** permite desativar o módulo, o humor e a marcação automática separadamente. A aba **Pendências** permite desmarcar manualmente os atendimentos selecionados. Desativar Termofy também pausa os recursos automáticos; uma ação já enviada ao Opa pode concluir sua confirmação.
 
 A seção **IXC** permite ativar ou desativar o IXC Dev Tools, inicialmente desligado. A mudança em páginas `adm.php` já abertas passa a valer após recarregá-las.
 
