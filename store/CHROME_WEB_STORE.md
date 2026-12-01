@@ -35,12 +35,12 @@ O Termofy não exige conta própria e não envia o conteúdo dos atendimentos a 
 
 ## Pacote para upload
 
-Use **`Termofy-v2.0.11-notificacoes-som-ChromeWebStore.zip`**. Ele inclui a mesclagem da versão 2.0.11 e a aba Notificações com os controles de som. O pacote tem `manifest.json` na raiz e não inclui testes ou documentação interna. Os scripts e estilos do Termostato continuam no pacote.
+Use **`Termofy-v2.1.0-ChromeWebStore.zip`**. O pacote tem `manifest.json` na raiz e não inclui testes ou documentação interna. Os scripts e estilos do Termostato continuam no pacote.
 
 Para recriar o pacote:
 
 ```sh
-python3 store/build-store-package.py /workspace/releases/Termofy-v2.0.11-notificacoes-som.zip /workspace/releases/Termofy-v2.0.11-notificacoes-som-ChromeWebStore.zip
+python3 store/build-store-package.py /workspace/releases/Termofy-v2.1.0.zip /workspace/releases/Termofy-v2.1.0-ChromeWebStore.zip
 ```
 
 Envie o arquivo ZIP diretamente. Não compacte a pasta que contém o ZIP.

@@ -1,4 +1,4 @@
-# Termofy v2.0.11
+# Termofy v2.1.0
 
 Extensão Chrome que avisa quando um atendimento entra ou sai de **Meus atendimentos** no [Opa! Suite](https://suporte.ixcsoft.com.br/).
 

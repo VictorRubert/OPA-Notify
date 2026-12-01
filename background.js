@@ -1,5 +1,5 @@
 importScripts('content/tag-settings.js', 'integrations/box-tools/ixc-devtools-background.js');
-const EXTENSION_VERSION = '2.0.11';
+const EXTENSION_VERSION = '2.1.0';
 const SUPPORT_ORIGINS = ['https://suporte.ixcsoft.com.br', 'https://opasuiteapi.ixcsoft.com.br'];
 const SUPPORT_URL_PATTERNS = SUPPORT_ORIGINS.map(origin => `${origin}/*`);
 function isSupportUrl(value) {

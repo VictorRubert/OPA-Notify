@@ -26,7 +26,7 @@ const html = `<main>
     await page.addInitScript(() => {
       window.saved = { termostatoPendingEnabled: true, termostatoHumorEnabled: false };
       window.changes = []; window.runtimeListeners = [];
-      window.chrome = { runtime: { id: 'notify-test', getManifest: () => ({ version: '2.0.11' }), onMessage: { addListener: f => runtimeListeners.push(f) }, sendMessage: async () => ({ success: true }) }, storage: { local: {
+      window.chrome = { runtime: { id: 'notify-test', getManifest: () => ({ version: '2.1.0' }), onMessage: { addListener: f => runtimeListeners.push(f) }, sendMessage: async () => ({ success: true }) }, storage: { local: {
         get: (keys, cb) => { const result = typeof keys === 'string' ? (keys in saved ? { [keys]: saved[keys] } : {}) : Array.isArray(keys) ? Object.fromEntries(keys.filter(k => k in saved).map(k => [k, saved[k]])) : { ...saved }; if (cb) { cb(JSON.parse(JSON.stringify(result))); return; } return Promise.resolve(result); },
         set: async values => { const delta = {}; for (const [k, v] of Object.entries(values)) { delta[k] = { newValue: JSON.parse(JSON.stringify(v)) }; saved[k] = JSON.parse(JSON.stringify(v)); } changes.forEach(f => f(delta, 'local')); }
       }, onChanged: { addListener: f => changes.push(f) } } };
