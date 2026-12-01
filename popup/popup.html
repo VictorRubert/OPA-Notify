@@ -22,7 +22,6 @@
     <a href="#notifications" id="tab-notifications" role="tab" aria-controls="notifications" aria-selected="true">Notificações</a>
     <a href="#labels" id="tab-labels" role="tab" aria-controls="labels" aria-selected="false">Etiquetas</a>
     <a href="#visual" id="tab-visual" role="tab" aria-controls="visual" aria-selected="false">Visual</a>
-    <a href="#sound" id="tab-sound" role="tab" aria-controls="sound" aria-selected="false">Som</a>
     <a href="#termostato" id="tab-termostato" role="tab" aria-controls="termostato" aria-selected="false">Termostato</a>
     <a href="#pendencias" id="tab-pendencias" role="tab" aria-controls="pendencias" aria-selected="false">Pendências</a>
     <a href="#ixc" id="tab-ixc" role="tab" aria-controls="ixc" aria-selected="false" aria-label="Ferramentas IXC">IXC</a>
@@ -124,6 +123,44 @@
         </select>
       </label>
       </div>
+
+      <div class="card">
+      <h2>Som</h2>
+
+      <label class="toggle-row">
+        <span>
+          <strong>Reproduzir som</strong>
+          <small>Toca nos avisos de entrada e saída de atendimentos.</small>
+        </span>
+        <input type="checkbox" id="soundEnabled">
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+
+      <label class="field-column">
+        <span>Som do alerta</span>
+        <select id="soundPreset">
+          <option value="classic">Clássico</option>
+          <option value="double">Toque duplo</option>
+          <option value="soft">Suave</option>
+          <option value="pop">Pop</option>
+          <option value="custom">Personalizado</option>
+        </select>
+      </label>
+
+      <div class="field-column" id="customSoundArea">
+        <span>Arquivo personalizado</span>
+        <label class="file-button" for="customSoundFile">Escolher MP3, WAV ou OGG</label>
+        <input type="file" id="customSoundFile" accept="audio/mpeg,audio/wav,audio/ogg,.mp3,.wav,.ogg">
+        <small id="customSoundName">Nenhum arquivo selecionado</small>
+      </div>
+
+      <label class="volume-row">
+        <span>Volume</span>
+        <input type="range" id="volume" min="0" max="100" step="1">
+        <output id="volumeValue">80%</output>
+      </label>
+
+      </div>
     </section>
 
     <section class="tab-panel" id="labels" role="tabpanel" aria-labelledby="tab-labels" hidden>
@@ -182,46 +219,6 @@
           <option value="full">Preenchimento total</option>
           <option value="tag">Somente Etiqueta</option>
         </select>
-      </label>
-
-      </div>
-    </section>
-
-    <section class="tab-panel" id="sound" role="tabpanel" aria-labelledby="tab-sound" hidden>
-      <div class="card">
-      <h2>Som</h2>
-
-      <label class="toggle-row">
-        <span>
-          <strong>Reproduzir som</strong>
-          <small>Toca nos avisos de entrada e saída de atendimentos.</small>
-        </span>
-        <input type="checkbox" id="soundEnabled">
-        <span class="switch" aria-hidden="true"></span>
-      </label>
-
-      <label class="field-column">
-        <span>Som do alerta</span>
-        <select id="soundPreset">
-          <option value="classic">Clássico</option>
-          <option value="double">Toque duplo</option>
-          <option value="soft">Suave</option>
-          <option value="pop">Pop</option>
-          <option value="custom">Personalizado</option>
-        </select>
-      </label>
-
-      <div class="field-column" id="customSoundArea">
-        <span>Arquivo personalizado</span>
-        <label class="file-button" for="customSoundFile">Escolher MP3, WAV ou OGG</label>
-        <input type="file" id="customSoundFile" accept="audio/mpeg,audio/wav,audio/ogg,.mp3,.wav,.ogg">
-        <small id="customSoundName">Nenhum arquivo selecionado</small>
-      </div>
-
-      <label class="volume-row">
-        <span>Volume</span>
-        <input type="range" id="volume" min="0" max="100" step="1">
-        <output id="volumeValue">80%</output>
       </label>
 
       </div>

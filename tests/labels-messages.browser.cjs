@@ -365,8 +365,10 @@ async function popup(browser) {
   await page.locator('#maintenanceOk').click();
   assert.equal(await page.evaluate(()=>commands.find(m=>m.type==='TEST_COMMAND').command),'test 1 2 3');
   assert.equal(await page.locator('#maintenanceCommand').inputValue(),'');
-  assert.equal(await page.locator('.section-nav a').count(),8);
+  assert.equal(await page.locator('.section-nav a').count(),7);
   assert.equal(await page.locator('.section-nav').evaluate(el=>el.scrollWidth <= el.clientWidth),true);
+  assert.equal(await page.locator('#tab-sound').count(),0);
+  assert.equal(await page.locator('#notifications #soundEnabled').count(),1);
   assert.equal(await page.locator('#tab-maintenance').isVisible(),true);
   await page.locator('#tab-ixc').click();
   assert.equal(await page.locator('#ixcDevToolsEnabled').isChecked(),false);
@@ -390,8 +392,14 @@ async function popup(browser) {
   for (const id of ['termostatoEnabled','termostatoHumorEnabled','termostatoPendingEnabled']) {
     assert.equal(await page.locator('#'+id).isChecked(),false);
   }
-  await page.locator('.section-nav a[href="#sound"]').click();
-  assert(await sectionVisible('#sound'));
+  await page.locator('.section-nav a[href="#notifications"]').click();
+  assert.equal(await page.locator('#notifications #soundEnabled').isVisible(),true);
+  assert.equal(await page.locator('#notifications #soundPreset').isVisible(),true);
+  await page.locator('label').filter({has:page.locator('#soundEnabled')}).click();
+  await page.selectOption('#soundPreset','pop');
+  await page.reload();
+  assert.equal(await page.locator('#soundEnabled').isChecked(),false);
+  assert.equal(await page.locator('#soundPreset').inputValue(),'pop');
   await page.locator('.section-nav a[href="#labels"]').click();
   assert(await sectionVisible('#labels'));
   const preset = ['AJUDA','FINALIZADO','AJUDANDO','PAUSA','ASSUMIDO'].map(status => status+' AGENTE SMITH');
