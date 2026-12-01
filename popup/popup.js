@@ -3,7 +3,6 @@ const DEFAULTS = {
   termostatoEnabled: true,
   termostatoHumorEnabled: true,
   termostatoPendingEnabled: true,
-  opaDevToolsEnabled: false,
   visualEnabled: true,
   otherTabsEnabled: true,
   systemNotificationsEnabled: true,
@@ -82,7 +81,7 @@ function setupTabs() {
 
 function cacheElements() {
   for (const id of [
-    'termostatoEnabled', 'termostatoHumorEnabled', 'termostatoPendingEnabled', 'ixcDevToolsEnabled',
+    'termostatoEnabled', 'termostatoHumorEnabled', 'termostatoPendingEnabled',
     'enabled', 'visualEnabled', 'otherTabsEnabled', 'systemNotificationsEnabled', 'colorHighlightEnabled', 'highlightFillMode', 'notifyOnFinished', 'soundEnabled',
     'volume', 'volumeValue', 'soundPreset', 'toastDuration', 'toastDurationValue', 'toastPosition',
     'customSoundArea', 'customSoundFile', 'customSoundName',
@@ -108,15 +107,6 @@ function bindEvents() {
   });
   elements.pendingList.addEventListener('change', updatePendingButton);
   document.getElementById('tab-pendencias').addEventListener('click', loadPendingList);
-  elements.ixcDevToolsEnabled.addEventListener('change', async () => {
-    try {
-      await chrome.storage.local.set({ opaDevToolsEnabled: elements.ixcDevToolsEnabled.checked });
-      showFeedback('Configuração salva. Recarregue as páginas adm.php abertas.');
-    } catch (error) {
-      elements.ixcDevToolsEnabled.checked = !elements.ixcDevToolsEnabled.checked;
-      showFeedback(error.message, true);
-    }
-  });
   for (const key of ['termostatoEnabled', 'termostatoHumorEnabled', 'termostatoPendingEnabled']) {
     elements[key].addEventListener('change', async () => {
       await chrome.storage.local.set({ [key]: elements[key].checked });
@@ -171,7 +161,6 @@ async function loadSettings() {
   for (const key of ['termostatoEnabled', 'termostatoHumorEnabled', 'termostatoPendingEnabled']) {
     elements[key].checked = settings[key];
   }
-  elements.ixcDevToolsEnabled.checked = settings.opaDevToolsEnabled === true;
   elements.enabled.checked = settings.enabled;
   elements.visualEnabled.checked = settings.visualEnabled;
   elements.otherTabsEnabled.checked = settings.otherTabsEnabled;

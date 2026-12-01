@@ -18,7 +18,7 @@ Organize os cartões por etiquetas, destaque atendimentos novos e veja há quant
 
 O Termostato integrado mostra um selo de humor calculado localmente a partir das últimas mensagens carregadas na conversa. Na interface nova, também pode marcar a pendência externa automaticamente conforme as regras configuradas. A aba Pendências permite selecionar atendimentos e desmarcar suas pendências no Opa. Humor e marcação automática podem ser desativados separadamente.
 
-Os links de URL e IP externo do cliente abrem diretamente o Opa Externo em `/adm.php`. O IXC Dev Tools pode ser ativado no popup para uso nas páginas `adm.php` e começa desligado.
+Os links de URL e IP externo do cliente abrem diretamente o Opa Externo em `/adm.php`.
 
 Funciona nas interfaces antiga e nova do Opa! Suite nos endereços `suporte.ixcsoft.com.br` e `opasuiteapi.ixcsoft.com.br`. Para acompanhar a fila, mantenha uma aba do Opa aberta em **Em andamento → Meus atendimentos**. Busca e filtros adicionais pausam a comparação da fila.
 
@@ -35,12 +35,12 @@ O Termofy não exige conta própria e não envia o conteúdo dos atendimentos a 
 
 ## Pacote para upload
 
-Use **`Termofy-v2.1.0-ChromeWebStore.zip`**. O pacote tem `manifest.json` na raiz e não inclui testes ou documentação interna. Os scripts e estilos do Termostato continuam no pacote.
+Use **`Termofy-v2.1.0-atualizado-ChromeWebStore.zip`**. O pacote tem `manifest.json` na raiz e não inclui testes ou documentação interna. Os scripts e estilos do Termostato continuam no pacote.
 
 Para recriar o pacote:
 
 ```sh
-python3 store/build-store-package.py /workspace/releases/Termofy-v2.1.0.zip /workspace/releases/Termofy-v2.1.0-ChromeWebStore.zip
+python3 store/build-store-package.py /workspace/releases/Termofy-v2.1.0-atualizado.zip /workspace/releases/Termofy-v2.1.0-atualizado-ChromeWebStore.zip
 ```
 
 Envie o arquivo ZIP diretamente. Não compacte a pasta que contém o ZIP.
@@ -79,6 +79,6 @@ As três declarações no rodapé do formulário podem ser marcadas: a extensão
 - `tabs`: encontra a aba do Opa, abre a conversa ao clicar no aviso e entrega cartões em outras abas quando ativados.
 - `scripting`: injeta os cartões opcionais em outras abas.
 - `offscreen`: reproduz o áudio configurado para avisos de atendimento.
-- Acesso `http://*/*` e `https://*/*`: permite mostrar cartões em outras abas quando o usuário ativa essa opção e usar o IXC Dev Tools nas páginas externas `adm.php` quando ativado. A leitura da fila e das mensagens ocorre apenas nos dois domínios do Opa citados acima.
+- Acesso `http://*/*` e `https://*/*`: permite mostrar cartões em outras abas quando o usuário ativa essa opção. A leitura da fila e das mensagens ocorre apenas nos dois domínios do Opa citados acima.
 
 O preenchimento e a publicação do cadastro na Chrome Web Store dependem do acesso à conta de desenvolvedor e da revisão da loja.

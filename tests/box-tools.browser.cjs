@@ -34,12 +34,6 @@ const { chromium } = require('playwright');
       'https://painel.example:9443/adm.php', 'http://192.0.2.20/adm.php'
     ]);
 
-    const off = await browser.newPage();
-    await off.route('https://ixc.example/**', route => route.fulfill({ contentType: 'text/html', body: '<html><body></body></html>' }));
-    await off.goto('https://ixc.example/adm.php');
-    await off.evaluate(() => { window.chrome = { storage: { local: { get: async () => ({ opaDevToolsEnabled: false }) } } }; });
-    await off.addScriptTag({ path: path.resolve(__dirname, '../modules/externo/ixc-dev-tools/content.bundle.js') });
-    assert.equal(await off.locator('body').innerHTML(), '');
-    console.log('Box Tools integration: redirect and disabled Dev Tools OK');
+    console.log('Opa Externo: redirecionamento de links OK');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

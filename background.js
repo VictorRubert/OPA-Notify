@@ -1,4 +1,4 @@
-importScripts('content/tag-settings.js', 'integrations/box-tools/ixc-devtools-background.js');
+importScripts('content/tag-settings.js');
 const EXTENSION_VERSION = '2.1.0';
 const SUPPORT_ORIGINS = ['https://suporte.ixcsoft.com.br', 'https://opasuiteapi.ixcsoft.com.br'];
 const SUPPORT_URL_PATTERNS = SUPPORT_ORIGINS.map(origin => `${origin}/*`);
@@ -18,7 +18,6 @@ const DEFAULT_SETTINGS = Object.freeze({
   termostatoEnabled: true,
   termostatoHumorEnabled: true,
   termostatoPendingEnabled: true,
-  opaDevToolsEnabled: false,
   visualEnabled: true,
   otherTabsEnabled: true,
   systemNotificationsEnabled: true,
@@ -42,6 +41,8 @@ let messageNotificationSequence = 0;
 const contentInjectionPromises = new Map();
 
 chrome.runtime.onInstalled.addListener(() => {
+  // Remove data left by the discontinued IXC Dev Tools on existing installations.
+  chrome.storage.local.remove(['opaDevToolsEnabled', 'fixedModals']).catch(console.error);
   initializeMonitoring().catch(console.error);
   injectIntoOpenSupportTabs().catch(console.error);
 });
