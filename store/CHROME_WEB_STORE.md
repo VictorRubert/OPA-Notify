@@ -35,12 +35,12 @@ O Termofy não exige conta própria e não envia o conteúdo dos atendimentos a 
 
 ## Pacote para upload
 
-Use **`Termofy-v2.1.0-atualizado-ChromeWebStore.zip`**. O pacote tem `manifest.json` na raiz e não inclui testes ou documentação interna. Os scripts e estilos do Termostato continuam no pacote.
+Use **`Termofy-v2.1.1-ChromeWebStore.zip`**. O pacote tem `manifest.json` na raiz e não inclui testes ou documentação interna. Os scripts e estilos do Termostato continuam no pacote.
 
 Para recriar o pacote:
 
 ```sh
-python3 store/build-store-package.py /workspace/releases/Termofy-v2.1.0-atualizado.zip /workspace/releases/Termofy-v2.1.0-atualizado-ChromeWebStore.zip
+python3 store/build-store-package.py /workspace/releases/Termofy-v2.1.1.zip /workspace/releases/Termofy-v2.1.1-ChromeWebStore.zip
 ```
 
 Envie o arquivo ZIP diretamente. Não compacte a pasta que contém o ZIP.
