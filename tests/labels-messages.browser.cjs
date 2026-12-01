@@ -350,6 +350,8 @@ async function popup(browser) {
     assert.equal(await page.locator('#'+id).count(),0);
   }
   assert.equal(await page.locator('#notifications').isVisible(),true);
+  assert.equal(await page.getByRole('link',{name:'Abrir guia do Termofy'}).getAttribute('href'),'https://victorrubert.github.io/OPA-Notify/');
+  assert.equal(await page.getByRole('link',{name:'Abrir guia do Termofy'}).getAttribute('target'),'_blank');
   assert.equal(await page.locator('#maintenance').isVisible(),false);
   assert.equal(await page.locator('#tab-maintenance').innerText(),'⋯');
   assert.equal(await page.locator('#tab-maintenance').getAttribute('aria-label'),'Manutenção');

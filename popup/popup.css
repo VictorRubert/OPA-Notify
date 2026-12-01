@@ -53,11 +53,26 @@ button, select, input[type="range"] { cursor: pointer; }
 .logo img { width: 32px; height: 32px; display: block; }
 .header h1 { margin: 0; font-size: 16px; line-height: 1.2; letter-spacing: -.01em; }
 .header p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+.header-help {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  border-radius: 50%;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+.header-help:hover { color: var(--text); background: var(--surface-raised); }
+.header-help:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .status-dot {
   width: 9px;
   height: 9px;
   flex: 0 0 auto;
-  margin-left: auto;
   background: var(--subtle);
   border-radius: 50%;
   box-shadow: 0 0 0 4px rgba(158, 175, 195, .14);
