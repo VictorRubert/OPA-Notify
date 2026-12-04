@@ -190,57 +190,17 @@
     if (document.body) discoveryObserver.observe(document.body, { subtree: true, childList: true });
   }, { once: true });
 
-  // Nova interface Next.js do OPA: a URL e o IP externo são botões React,
-  // não links <a>. Intercepta apenas as linhas rotuladas URL/IP externo no
-  // painel de detalhes e bloqueia o onClick original antes de copiar/abrir.
+  // Na interface nova, apenas o botão URL abre /adm.php. O botão IP externo
+  // mantém a ação original do Opa, que copia o endereço.
   const DETAIL_REDIRECT_GUARD = "__TERMOFY_NEW_OPA_DETAIL_REDIRECT__";
   if (!window[DETAIL_REDIRECT_GUARD]) {
     window[DETAIL_REDIRECT_GUARD] = true;
-
-    function isIPv4(value) {
-      return /^(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)$/.test(value);
-    }
-
-    function isIPv6(value) {
-      if (!value || !value.includes(":")) return false;
-      try {
-        const candidate = value.startsWith("[") ? value : `[${value}]`;
-        const parsed = new URL(`http://${candidate}/`);
-        return parsed.hostname.startsWith("[") && parsed.hostname.endsWith("]");
-      } catch (_) {
-        return false;
-      }
-    }
 
     function buildUrlDestination(value) {
       try {
         const parsed = new URL(value);
         if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
         return `${parsed.protocol}//${parsed.host}/adm.php`;
-      } catch (_) {
-        return null;
-      }
-    }
-
-    function buildIpDestination(value) {
-      const raw = normalizeText(value);
-      let parsed;
-      try {
-        if (/^https?:\/\//i.test(raw)) {
-          parsed = new URL(raw);
-          const host = parsed.hostname.replace(/^\[|\]$/g, "");
-          if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
-          if (!isIPv4(host) && !isIPv6(host)) return null;
-          return `${parsed.protocol}//${parsed.host}/adm.php`;
-        }
-
-        const hostInput = raw.includes(":") && !raw.startsWith("[") && isIPv6(raw)
-          ? `[${raw}]`
-          : raw;
-        parsed = new URL(`http://${hostInput}`);
-        const host = parsed.hostname.replace(/^\[|\]$/g, "");
-        if (!isIPv4(host) && !isIPv6(host)) return null;
-        return `http://${parsed.host}/adm.php`;
       } catch (_) {
         return null;
       }
@@ -256,16 +216,10 @@
 
       const labelElement = Array.from(row.children).find(child => child instanceof HTMLParagraphElement);
       const label = normalizeText(labelElement?.textContent || "");
-      if (label !== "URL" && label !== "IP externo") return;
+      if (label !== "URL" || !button.classList.contains("group/url")) return;
 
       const value = normalizeText(button.querySelector("p")?.textContent || button.textContent || "");
-      let destination = null;
-
-      if (label === "URL" && button.classList.contains("group/url")) {
-        destination = buildUrlDestination(value);
-      } else if (label === "IP externo" && button.classList.contains("group/copy")) {
-        destination = buildIpDestination(value);
-      }
+      const destination = buildUrlDestination(value);
 
       if (!destination) return;
 

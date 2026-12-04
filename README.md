@@ -48,7 +48,7 @@ O popup reúne o estado da fila, os cinco atendimentos recentes e atalhos para N
 - **Som na aba Notificações:** escolha do áudio, arquivo personalizado e volume.
 - **Termostato 2.23.0:** humor do cliente e pendência externa automática na interface nova. Os dois recursos começam ligados e podem ser desativados separadamente. Desativar Termofy também pausa o Termostato. O humor analisa as cinco últimas mensagens carregadas da conversa aberta; os outros cartões mostram o último resultado salvo. A pendência segue as regras de tempo (5 minutos a 8 horas), etiquetas e estado manual. Uma desmarcação manual é registrada para evitar uma nova marcação automática. Sem “Nesta fila”, utiliza a abertura como referência.
 - **Pendências:** lista os atendimentos de “Meus atendimentos” que o Opa informa como pendentes ou que o Termostato viu marcados. Você pode selecionar vários e desmarcá-los. A extensão só clica quando o menu do Opa confirma que a pendência está marcada; falhas são mostradas na lista. Quando o Opa não informa esse estado na fila, pendências marcadas por outras pessoas podem aparecer apenas depois de abrir o atendimento.
-- **Opa Externo:** os links de URL e IP externo do cliente abrem diretamente o endereço `/adm.php` nas duas interfaces do Opa. Ao usar essa função, desative a função equivalente de outra extensão para evitar ações duplicadas.
+- **Opa Externo:** na interface nova, o botão **URL** abre `/adm.php` e o botão **IP externo** continua copiando o IP. Na interface antiga, os links de URL e IP da lista de chaves abrem `/adm.php`. Ao usar essa função, desative a função equivalente de outra extensão para evitar ações duplicadas.
 - **Manutenção:** campo de uso interno.
 
 ## Permissões e limites

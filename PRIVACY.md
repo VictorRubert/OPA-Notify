@@ -15,7 +15,7 @@ As categorias de dados acessadas são **informações de identificação pessoal
 
 - Quando ativado, o Termostato analisa localmente o texto e as transcrições já disponibilizadas pelo Opa nas últimas cinco mensagens do cliente carregadas na conversa aberta. Usa regras de palavras e contexto para estimar o humor, sem enviar mensagens a serviços de inteligência artificial. Os detalhes da análise podem aparecer ao passar o mouse no selo.
 - A pendência externa automática lê horários, etiquetas e mensagens de sistema do atendimento aberto e interage com os menus do Opa para marcar a pendência conforme as regras do Termostato. O Termofy também lê o estado de pendência quando o Opa o informa na fila, observa quando o atendente a desmarca pelo menu e permite desmarcar atendimentos selecionados na aba **Pendências**. Essas ações alteram os atendimentos no próprio Opa, utilizando a sessão do usuário.
-- Os links de URL e IP externo do cliente no Opa são adaptados para abrir o mesmo endereço em `/adm.php` quando o usuário clica.
+- Na interface nova do Opa, o botão de URL do cliente abre o mesmo endereço em `/adm.php`; o botão de IP externo mantém a função original de copiar. Na interface antiga, os links da lista de chaves são adaptados para abrir `/adm.php`.
 
 ## Armazenamento e conservação
 

@@ -26,13 +26,17 @@ const { chromium } = require('playwright');
     await page.waitForFunction(() => document.querySelectorAll('.listagemChavesLogins a')[3].href === 'https://novo.example/adm.php');
     await page.evaluate(() => {
       document.body.insertAdjacentHTML('beforeend', '<div class="flex items-center justify-between"><p>URL</p><button class="group/url"><p>https://painel.example:9443/path</p></button></div>' +
-        '<div class="flex items-center justify-between"><p>IP externo</p><button class="group/copy"><p>192.0.2.20</p></button></div>');
+        '<div class="flex items-center justify-between"><p>IP externo</p><button class="group/copy"><p>192.0.2.20</p><i class="fa-copy" style="display:inline-block;width:16px;height:16px"></i></button></div>');
+      document.querySelector('button.group\\/copy').addEventListener('click', event => {
+        window.copied = event.currentTarget.querySelector('p').textContent;
+      });
     });
     await page.locator('button.group\\/url').click();
-    await page.locator('button.group\\/copy').click();
+    await page.locator('button.group\\/copy i').click();
     assert.deepEqual(await page.evaluate(() => window.opened.map(args => args[0])), [
-      'https://painel.example:9443/adm.php', 'http://192.0.2.20/adm.php'
+      'https://painel.example:9443/adm.php'
     ]);
+    assert.equal(await page.evaluate(() => window.copied), '192.0.2.20');
 
     console.log('Opa Externo: redirecionamento de links OK');
   } finally { await browser.close(); }

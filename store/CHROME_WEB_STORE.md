@@ -18,7 +18,7 @@ Organize os cartões por etiquetas, destaque atendimentos novos e veja há quant
 
 O Termostato integrado mostra um selo de humor calculado localmente a partir das últimas mensagens carregadas na conversa. Na interface nova, também pode marcar a pendência externa automaticamente conforme as regras configuradas. A aba Pendências permite selecionar atendimentos e desmarcar suas pendências no Opa. Humor e marcação automática podem ser desativados separadamente.
 
-Os links de URL e IP externo do cliente abrem diretamente o Opa Externo em `/adm.php`.
+Na interface nova, o botão de URL do cliente abre diretamente `/adm.php`, enquanto o botão de IP externo continua copiando o endereço. Na interface antiga, os links de URL e IP da lista de chaves abrem `/adm.php`.
 
 Funciona nas interfaces antiga e nova do Opa! Suite nos endereços `suporte.ixcsoft.com.br` e `opasuiteapi.ixcsoft.com.br`. Para acompanhar a fila, mantenha uma aba do Opa aberta em **Em andamento → Meus atendimentos**. Busca e filtros adicionais pausam a comparação da fila.
 
